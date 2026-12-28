@@ -1,0 +1,1573 @@
+{
+  "_target_W1_flat_t_base": 600,
+  "_target_W1_flat_t_lr5e-4": 600,
+  "_target_W1_flat_t_ent0.01": 600,
+  "_tune_W1_flat": {
+    "results": {
+      "base": {
+        "model": "logs/ostrich_walk/2026-12-26_14-30-57_W1_flat_t_base/model_599.pt",
+        "up_pct": 100.0,
+        "track_err_mps": 0.17,
+        "track_quality": 0.314,
+        "falls_per_min": 0.0,
+        "max_fwd_speed_mps": 0.21,
+        "score": 0.3142,
+        "ckpt": "logs/ostrich_walk/2026-12-26_14-30-57_W1_flat_t_base/model_599.pt",
+        "args": []
+      },
+      "lr5e-4": {
+        "model": "logs/ostrich_walk/2026-12-26_14-31-27_W1_flat_t_lr5e-4/model_599.pt",
+        "up_pct": 99.9,
+        "track_err_mps": 0.173,
+        "track_quality": 0.304,
+        "falls_per_min": 0.05,
+        "max_fwd_speed_mps": 0.235,
+        "score": 0.3036,
+        "ckpt": "logs/ostrich_walk/2026-12-26_14-31-27_W1_flat_t_lr5e-4/model_599.pt",
+        "args": [
+          "--agent.algorithm.learning-rate",
+          "5e-4"
+        ]
+      },
+      "ent0.01": {
+        "model": "logs/ostrich_walk/2026-12-26_14-31-57_W1_flat_t_ent0.01/model_599.pt",
+        "up_pct": 99.7,
+        "track_err_mps": 0.295,
+        "track_quality": 0.086,
+        "falls_per_min": 0.3,
+        "max_fwd_speed_mps": 0.284,
+        "score": 0.086,
+        "ckpt": "logs/ostrich_walk/2026-12-26_14-31-57_W1_flat_t_ent0.01/model_599.pt",
+        "args": [
+          "--agent.algorithm.entropy-coef",
+          "0.01"
+        ]
+      }
+    },
+    "winner": "base"
+  },
+  "_target_W1_flat": 5999,
+  "W1_flat": {
+    "best_model": "logs/best/W1_flat.pt",
+    "source": "logs/ostrich_walk/2026-12-26_14-43-29_W1_flat/model_5500.pt",
+    "eval": {
+      "model": "logs/ostrich_walk/2026-12-26_14-43-29_W1_flat/model_5500.pt",
+      "up_pct": 99.6,
+      "track_err_mps": 0.168,
+      "track_quality": 0.314,
+      "falls_per_min": 0.09,
+      "max_fwd_speed_mps": 0.194,
+      "goals_per_min": 0.0,
+      "score": 0.3132
+    },
+    "tune_args": [],
+    "candidates": [
+      {
+        "model": "logs/ostrich_walk/2026-12-26_14-43-29_W1_flat/model_5500.pt",
+        "up_pct": 99.6,
+        "track_err_mps": 0.168,
+        "track_quality": 0.314,
+        "falls_per_min": 0.09,
+        "max_fwd_speed_mps": 0.194,
+        "goals_per_min": 0.0,
+        "score": 0.3132
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-26_14-43-29_W1_flat/model_5000.pt",
+        "up_pct": 99.9,
+        "track_err_mps": 0.17,
+        "track_quality": 0.313,
+        "falls_per_min": 0.05,
+        "max_fwd_speed_mps": 0.194,
+        "goals_per_min": 0.0,
+        "score": 0.3125
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-26_14-43-29_W1_flat/model_5998.pt",
+        "up_pct": 99.7,
+        "track_err_mps": 0.17,
+        "track_quality": 0.305,
+        "falls_per_min": 0.09,
+        "max_fwd_speed_mps": 0.212,
+        "goals_per_min": 0.0,
+        "score": 0.3037
+      }
+    ],
+    "time": "2026-12-26 15:32"
+  },
+  "_waiting": "ALL_DONE",
+  "_target_W1_flat_v2_t_base": 600,
+  "_target_W1_flat_v2_t_lr5e-4": 600,
+  "_target_W1_flat_v2_t_ent0.01": 600,
+  "_tune_W1_flat_v2": {
+    "results": {
+      "base": {
+        "model": "logs/ostrich_walk/2026-12-27_10-16-00_W1_flat_v2_t_base/model_599.pt",
+        "up_pct": 99.8,
+        "track_err_mps": 0.161,
+        "track_quality": 0.324,
+        "falls_per_min": 0.08,
+        "max_fwd_speed_mps": 0.282,
+        "goals_per_min": 0.0,
+        "score": 0.3239,
+        "ckpt": "logs/ostrich_walk/2026-12-27_10-16-00_W1_flat_v2_t_base/model_599.pt",
+        "args": []
+      },
+      "lr5e-4": {
+        "model": "logs/ostrich_walk/2026-12-27_10-16-30_W1_flat_v2_t_lr5e-4/model_599.pt",
+        "up_pct": 99.8,
+        "track_err_mps": 0.156,
+        "track_quality": 0.332,
+        "falls_per_min": 0.13,
+        "max_fwd_speed_mps": 0.299,
+        "goals_per_min": 0.0,
+        "score": 0.3313,
+        "ckpt": "logs/ostrich_walk/2026-12-27_10-16-30_W1_flat_v2_t_lr5e-4/model_599.pt",
+        "args": [
+          "--agent.algorithm.learning-rate",
+          "5e-4"
+        ]
+      },
+      "ent0.01": {
+        "model": "logs/ostrich_walk/2026-12-27_10-17-00_W1_flat_v2_t_ent0.01/model_599.pt",
+        "up_pct": 98.6,
+        "track_err_mps": 0.292,
+        "track_quality": 0.087,
+        "falls_per_min": 1.09,
+        "max_fwd_speed_mps": 0.404,
+        "goals_per_min": 0.0,
+        "score": 0.086,
+        "ckpt": "logs/ostrich_walk/2026-12-27_10-17-00_W1_flat_v2_t_ent0.01/model_599.pt",
+        "args": [
+          "--agent.algorithm.entropy-coef",
+          "0.01"
+        ]
+      }
+    },
+    "winner": "lr5e-4"
+  },
+  "_target_W1_flat_v2": 5999,
+  "W1_flat_v2": {
+    "best_model": "logs/best/W1_flat_v2.pt",
+    "source": "logs/ostrich_walk/2026-12-27_10-30-17_W1_flat_v2/model_5998.pt",
+    "eval": {
+      "model": "logs/ostrich_walk/2026-12-27_10-30-17_W1_flat_v2/model_5998.pt",
+      "up_pct": 99.2,
+      "track_err_mps": 0.079,
+      "track_quality": 0.632,
+      "falls_per_min": 0.43,
+      "max_fwd_speed_mps": 0.411,
+      "goals_per_min": 0.0,
+      "score": 0.6274
+    },
+    "tune_args": [
+      "--agent.algorithm.learning-rate",
+      "5e-4"
+    ],
+    "candidates": [
+      {
+        "model": "logs/ostrich_walk/2026-12-27_10-30-17_W1_flat_v2/model_5998.pt",
+        "up_pct": 99.2,
+        "track_err_mps": 0.079,
+        "track_quality": 0.632,
+        "falls_per_min": 0.43,
+        "max_fwd_speed_mps": 0.411,
+        "goals_per_min": 0.0,
+        "score": 0.6274
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-27_10-30-17_W1_flat_v2/model_5000.pt",
+        "up_pct": 99.0,
+        "track_err_mps": 0.079,
+        "track_quality": 0.631,
+        "falls_per_min": 0.49,
+        "max_fwd_speed_mps": 0.417,
+        "goals_per_min": 0.0,
+        "score": 0.6249
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-27_10-30-17_W1_flat_v2/model_5500.pt",
+        "up_pct": 99.2,
+        "track_err_mps": 0.08,
+        "track_quality": 0.628,
+        "falls_per_min": 0.41,
+        "max_fwd_speed_mps": 0.426,
+        "goals_per_min": 0.0,
+        "score": 0.6236
+      }
+    ],
+    "time": "2026-12-28 03:07"
+  },
+  "_target_W5_speed": 10500,
+  "W5_speed": {
+    "best_model": "logs/best/W5_speed.pt",
+    "source": "logs/ostrich_walk/2026-12-27_11-21-35_W5_speed/model_10499.pt",
+    "eval": {
+      "model": "logs/ostrich_walk/2026-12-27_11-21-35_W5_speed/model_10499.pt",
+      "up_pct": 98.8,
+      "track_err_mps": 0.111,
+      "track_quality": 0.508,
+      "falls_per_min": 0.68,
+      "max_fwd_speed_mps": 0.543,
+      "goals_per_min": 0.0,
+      "score": 0.5023
+    },
+    "tune_args": [
+      "--agent.algorithm.learning-rate",
+      "5e-4"
+    ],
+    "candidates": [
+      {
+        "model": "logs/ostrich_walk/2026-12-27_11-21-35_W5_speed/model_10499.pt",
+        "up_pct": 98.8,
+        "track_err_mps": 0.111,
+        "track_quality": 0.508,
+        "falls_per_min": 0.68,
+        "max_fwd_speed_mps": 0.543,
+        "goals_per_min": 0.0,
+        "score": 0.5023
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-27_11-21-35_W5_speed/model_9500.pt",
+        "up_pct": 98.8,
+        "track_err_mps": 0.112,
+        "track_quality": 0.506,
+        "falls_per_min": 0.7,
+        "max_fwd_speed_mps": 0.539,
+        "goals_per_min": 0.0,
+        "score": 0.4999
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-27_11-21-35_W5_speed/model_10000.pt",
+        "up_pct": 98.9,
+        "track_err_mps": 0.113,
+        "track_quality": 0.5,
+        "falls_per_min": 0.67,
+        "max_fwd_speed_mps": 0.529,
+        "goals_per_min": 0.0,
+        "score": 0.4944
+      }
+    ],
+    "time": "2026-12-28 03:08"
+  },
+  "_target_W3_terrain_t_base": 10300,
+  "_target_W3_terrain_t_lr5e-4": 10300,
+  "_target_W3_terrain_t_ent0.01": 10300,
+  "_tune_W3_terrain": {
+    "results": {
+      "base": {
+        "model": "logs/ostrich_walk/2026-12-27_12-08-42_W3_terrain_t_base/model_10299.pt",
+        "up_pct": 96.5,
+        "track_err_mps": 0.181,
+        "track_quality": 0.294,
+        "falls_per_min": 1.78,
+        "max_fwd_speed_mps": 0.399,
+        "goals_per_min": 0.0,
+        "score": 0.2836,
+        "ckpt": "logs/ostrich_walk/2026-12-27_12-08-42_W3_terrain_t_base/model_10299.pt",
+        "args": []
+      },
+      "lr5e-4": {
+        "model": "logs/ostrich_walk/2026-12-27_12-09-12_W3_terrain_t_lr5e-4/model_10299.pt",
+        "up_pct": 96.3,
+        "track_err_mps": 0.167,
+        "track_quality": 0.335,
+        "falls_per_min": 1.82,
+        "max_fwd_speed_mps": 0.419,
+        "goals_per_min": 0.0,
+        "score": 0.3229,
+        "ckpt": "logs/ostrich_walk/2026-12-27_12-09-12_W3_terrain_t_lr5e-4/model_10299.pt",
+        "args": [
+          "--agent.algorithm.learning-rate",
+          "5e-4"
+        ]
+      },
+      "ent0.01": {
+        "model": "logs/ostrich_walk/2026-12-27_12-09-48_W3_terrain_t_ent0.01/model_10299.pt",
+        "up_pct": 97.0,
+        "track_err_mps": 0.319,
+        "track_quality": 0.077,
+        "falls_per_min": 1.95,
+        "max_fwd_speed_mps": 0.315,
+        "goals_per_min": 0.0,
+        "score": 0.0747,
+        "ckpt": "logs/ostrich_walk/2026-12-27_12-09-48_W3_terrain_t_ent0.01/model_10299.pt",
+        "args": [
+          "--agent.algorithm.entropy-coef",
+          "0.01"
+        ]
+      }
+    },
+    "winner": "lr5e-4"
+  },
+  "_target_W3_terrain": 17499,
+  "W3_terrain": {
+    "best_model": "logs/best/W3_terrain.pt",
+    "source": "logs/ostrich_walk/2026-12-27_14-00-04_W3_terrain/model_16500.pt",
+    "eval": {
+      "model": "logs/ostrich_walk/2026-12-27_14-00-04_W3_terrain/model_16500.pt",
+      "up_pct": 97.1,
+      "track_err_mps": 0.187,
+      "track_quality": 0.259,
+      "falls_per_min": 2.19,
+      "max_fwd_speed_mps": 0.42,
+      "goals_per_min": 0.0,
+      "score": 0.2517
+    },
+    "tune_args": [
+      "--agent.algorithm.learning-rate",
+      "5e-4"
+    ],
+    "candidates": [
+      {
+        "model": "logs/ostrich_walk/2026-12-27_14-00-04_W3_terrain/model_16500.pt",
+        "up_pct": 97.1,
+        "track_err_mps": 0.187,
+        "track_quality": 0.259,
+        "falls_per_min": 2.19,
+        "max_fwd_speed_mps": 0.42,
+        "goals_per_min": 0.0,
+        "score": 0.2517
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-27_14-00-04_W3_terrain/model_17000.pt",
+        "up_pct": 97.2,
+        "track_err_mps": 0.188,
+        "track_quality": 0.257,
+        "falls_per_min": 2.09,
+        "max_fwd_speed_mps": 0.396,
+        "goals_per_min": 0.0,
+        "score": 0.2499
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-27_14-00-04_W3_terrain/model_17498.pt",
+        "up_pct": 96.9,
+        "track_err_mps": 0.19,
+        "track_quality": 0.251,
+        "falls_per_min": 1.97,
+        "max_fwd_speed_mps": 0.38,
+        "goals_per_min": 0.0,
+        "score": 0.2433
+      }
+    ],
+    "time": "2026-12-28 03:09"
+  },
+  "_target_W2_bump": 23000,
+  "W2_bump": {
+    "best_model": "logs/best/W2_bump.pt",
+    "source": "logs/ostrich_walk/2026-12-27_15-45-17_W2_bump/model_22000.pt",
+    "eval": {
+      "model": "logs/ostrich_walk/2026-12-27_15-45-17_W2_bump/model_22000.pt",
+      "up_pct": 96.3,
+      "track_err_mps": 0.389,
+      "track_quality": 0.047,
+      "falls_per_min": 3.15,
+      "max_fwd_speed_mps": 0.401,
+      "goals_per_min": 1.91,
+      "score": 0.2524
+    },
+    "tune_args": [
+      "--agent.algorithm.learning-rate",
+      "5e-4"
+    ],
+    "candidates": [
+      {
+        "model": "logs/ostrich_walk/2026-12-27_15-45-17_W2_bump/model_22000.pt",
+        "up_pct": 96.3,
+        "track_err_mps": 0.389,
+        "track_quality": 0.047,
+        "falls_per_min": 3.15,
+        "max_fwd_speed_mps": 0.401,
+        "goals_per_min": 1.91,
+        "score": 0.2524
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-27_15-45-17_W2_bump/model_22500.pt",
+        "up_pct": 94.7,
+        "track_err_mps": 0.391,
+        "track_quality": 0.047,
+        "falls_per_min": 3.41,
+        "max_fwd_speed_mps": 0.394,
+        "goals_per_min": 1.9,
+        "score": 0.2471
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-27_15-45-17_W2_bump/model_22999.pt",
+        "up_pct": 96.7,
+        "track_err_mps": 0.388,
+        "track_quality": 0.047,
+        "falls_per_min": 2.49,
+        "max_fwd_speed_mps": 0.408,
+        "goals_per_min": 1.84,
+        "score": 0.2451
+      }
+    ],
+    "time": "2026-12-28 03:10"
+  },
+  "_target_W4_all_t_base": 23300,
+  "_target_W4_all_t_lr5e-4": 23300,
+  "_target_W4_all_t_ent0.01": 23300,
+  "_tune_W4_all": {
+    "results": {
+      "base": {
+        "model": "logs/ostrich_walk/2026-12-27_16-49-16_W4_all_t_base/model_23299.pt",
+        "up_pct": 90.0,
+        "track_err_mps": 0.388,
+        "track_quality": 0.051,
+        "falls_per_min": 6.13,
+        "max_fwd_speed_mps": 0.367,
+        "goals_per_min": 0.78,
+        "score": 0.1107,
+        "ckpt": "logs/ostrich_walk/2026-12-27_16-49-16_W4_all_t_base/model_23299.pt",
+        "args": []
+      },
+      "lr5e-4": {
+        "model": "logs/ostrich_walk/2026-12-27_16-49-46_W4_all_t_lr5e-4/model_23299.pt",
+        "up_pct": 90.1,
+        "track_err_mps": 0.389,
+        "track_quality": 0.05,
+        "falls_per_min": 6.12,
+        "max_fwd_speed_mps": 0.382,
+        "goals_per_min": 0.89,
+        "score": 0.1227,
+        "ckpt": "logs/ostrich_walk/2026-12-27_16-49-46_W4_all_t_lr5e-4/model_23299.pt",
+        "args": [
+          "--agent.algorithm.learning-rate",
+          "5e-4"
+        ]
+      },
+      "ent0.01": {
+        "model": "logs/ostrich_walk/2026-12-27_16-50-16_W4_all_t_ent0.01/model_23299.pt",
+        "up_pct": 86.1,
+        "track_err_mps": 0.4,
+        "track_quality": 0.047,
+        "falls_per_min": 8.39,
+        "max_fwd_speed_mps": 0.364,
+        "goals_per_min": 0.52,
+        "score": 0.0758,
+        "ckpt": "logs/ostrich_walk/2026-12-27_16-50-16_W4_all_t_ent0.01/model_23299.pt",
+        "args": [
+          "--agent.algorithm.entropy-coef",
+          "0.01"
+        ]
+      }
+    },
+    "winner": "lr5e-4"
+  },
+  "_target_W4_all": 30499,
+  "W4_all": {
+    "best_model": "logs/best/W4_all.pt",
+    "source": "logs/ostrich_walk/2026-12-28_03-11-00_W4_all/model_29800.pt",
+    "eval": {
+      "model": "logs/ostrich_walk/2026-12-28_03-11-00_W4_all/model_29800.pt",
+      "up_pct": 92.8,
+      "track_err_mps": 0.387,
+      "track_quality": 0.05,
+      "falls_per_min": 5.1,
+      "max_fwd_speed_mps": 0.36,
+      "goals_per_min": 0.86,
+      "score": 0.1223
+    },
+    "tune_args": [
+      "--agent.algorithm.learning-rate",
+      "5e-4"
+    ],
+    "candidates": [
+      {
+        "model": "logs/ostrich_walk/2026-12-28_03-11-00_W4_all/model_29800.pt",
+        "up_pct": 92.8,
+        "track_err_mps": 0.387,
+        "track_quality": 0.05,
+        "falls_per_min": 5.1,
+        "max_fwd_speed_mps": 0.36,
+        "goals_per_min": 0.86,
+        "score": 0.1223
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-28_03-11-00_W4_all/model_30000.pt",
+        "up_pct": 91.1,
+        "track_err_mps": 0.388,
+        "track_quality": 0.05,
+        "falls_per_min": 6.44,
+        "max_fwd_speed_mps": 0.364,
+        "goals_per_min": 0.87,
+        "score": 0.1221
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-28_03-11-00_W4_all/model_30498.pt",
+        "up_pct": 91.6,
+        "track_err_mps": 0.383,
+        "track_quality": 0.049,
+        "falls_per_min": 6.76,
+        "max_fwd_speed_mps": 0.342,
+        "goals_per_min": 0.66,
+        "score": 0.0977
+      }
+    ],
+    "time": "2026-12-28 03:27"
+  },
+  "_target_W6_efficient": 32800,
+  "_target_W7_front": 14499,
+  "W7_front": {
+    "best_model": "logs/best/W7_front.pt",
+    "source": "logs/ostrich_walk/2026-12-28_03-27-55_W7_front/model_14000.pt",
+    "eval": {
+      "model": "logs/ostrich_walk/2026-12-28_03-27-55_W7_front/model_14000.pt",
+      "score": 0.94,
+      "dirs": {
+        "stand": {
+          "front": 0.002,
+          "left": 0.001,
+          "turn": -0.01,
+          "falls_per_min": 0.0,
+          "up": 1.0
+        },
+        "front.15": {
+          "front": 0.175,
+          "left": 0.015,
+          "turn": 0.21,
+          "falls_per_min": 0.0,
+          "up": 1.0
+        },
+        "front.3": {
+          "front": 0.269,
+          "left": 0.023,
+          "turn": 0.24,
+          "falls_per_min": 0.62,
+          "up": 0.993
+        },
+        "front.5": {
+          "front": 0.317,
+          "left": 0.026,
+          "turn": 0.14,
+          "falls_per_min": 2.19,
+          "up": 0.978
+        },
+        "back.15": {
+          "front": -0.172,
+          "left": 0.012,
+          "turn": 0.06,
+          "falls_per_min": 0.31,
+          "up": 0.992
+        },
+        "back.3": {
+          "front": -0.264,
+          "left": 0.008,
+          "turn": 0.1,
+          "falls_per_min": 0.94,
+          "up": 0.983
+        },
+        "left.1": {
+          "front": -0.028,
+          "left": 0.104,
+          "turn": 0.14,
+          "falls_per_min": 0.31,
+          "up": 0.995
+        },
+        "right.1": {
+          "front": -0.048,
+          "left": -0.119,
+          "turn": -0.07,
+          "falls_per_min": 0.0,
+          "up": 1.0
+        },
+        "turnL.6": {
+          "front": -0.01,
+          "left": -0.006,
+          "turn": 0.82,
+          "falls_per_min": 0.0,
+          "up": 1.0
+        },
+        "turnR.6": {
+          "front": -0.022,
+          "left": -0.008,
+          "turn": -0.72,
+          "falls_per_min": 0.0,
+          "up": 1.0
+        },
+        "turnL1.2": {
+          "front": 0.002,
+          "left": 0.002,
+          "turn": 1.5,
+          "falls_per_min": 0.94,
+          "up": 0.998
+        },
+        "front.3+turnL.6": {
+          "front": 0.264,
+          "left": -0.017,
+          "turn": 0.9,
+          "falls_per_min": 1.56,
+          "up": 0.98
+        }
+      }
+    },
+    "tune_args": [
+      "--agent.algorithm.learning-rate",
+      "5e-4"
+    ],
+    "candidates": [
+      {
+        "model": "logs/ostrich_walk/2026-12-28_03-27-55_W7_front/model_14000.pt",
+        "score": 0.94,
+        "dirs": {
+          "stand": {
+            "front": 0.002,
+            "left": 0.001,
+            "turn": -0.01,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "front.15": {
+            "front": 0.175,
+            "left": 0.015,
+            "turn": 0.21,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "front.3": {
+            "front": 0.269,
+            "left": 0.023,
+            "turn": 0.24,
+            "falls_per_min": 0.62,
+            "up": 0.993
+          },
+          "front.5": {
+            "front": 0.317,
+            "left": 0.026,
+            "turn": 0.14,
+            "falls_per_min": 2.19,
+            "up": 0.978
+          },
+          "back.15": {
+            "front": -0.172,
+            "left": 0.012,
+            "turn": 0.06,
+            "falls_per_min": 0.31,
+            "up": 0.992
+          },
+          "back.3": {
+            "front": -0.264,
+            "left": 0.008,
+            "turn": 0.1,
+            "falls_per_min": 0.94,
+            "up": 0.983
+          },
+          "left.1": {
+            "front": -0.028,
+            "left": 0.104,
+            "turn": 0.14,
+            "falls_per_min": 0.31,
+            "up": 0.995
+          },
+          "right.1": {
+            "front": -0.048,
+            "left": -0.119,
+            "turn": -0.07,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "turnL.6": {
+            "front": -0.01,
+            "left": -0.006,
+            "turn": 0.82,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "turnR.6": {
+            "front": -0.022,
+            "left": -0.008,
+            "turn": -0.72,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "turnL1.2": {
+            "front": 0.002,
+            "left": 0.002,
+            "turn": 1.5,
+            "falls_per_min": 0.94,
+            "up": 0.998
+          },
+          "front.3+turnL.6": {
+            "front": 0.264,
+            "left": -0.017,
+            "turn": 0.9,
+            "falls_per_min": 1.56,
+            "up": 0.98
+          }
+        }
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-28_03-27-55_W7_front/model_14498.pt",
+        "score": 0.929,
+        "dirs": {
+          "stand": {
+            "front": 0.001,
+            "left": -0.0,
+            "turn": -0.02,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "front.15": {
+            "front": 0.18,
+            "left": 0.022,
+            "turn": 0.17,
+            "falls_per_min": 0.31,
+            "up": 0.997
+          },
+          "front.3": {
+            "front": 0.292,
+            "left": 0.023,
+            "turn": 0.19,
+            "falls_per_min": 1.56,
+            "up": 0.973
+          },
+          "front.5": {
+            "front": 0.318,
+            "left": 0.027,
+            "turn": -0.01,
+            "falls_per_min": 2.5,
+            "up": 0.973
+          },
+          "back.15": {
+            "front": -0.162,
+            "left": 0.005,
+            "turn": 0.06,
+            "falls_per_min": 0.94,
+            "up": 0.98
+          },
+          "back.3": {
+            "front": -0.261,
+            "left": 0.002,
+            "turn": 0.06,
+            "falls_per_min": 0.62,
+            "up": 0.989
+          },
+          "left.1": {
+            "front": -0.019,
+            "left": 0.085,
+            "turn": 0.0,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "right.1": {
+            "front": -0.056,
+            "left": -0.134,
+            "turn": -0.06,
+            "falls_per_min": 0.31,
+            "up": 0.996
+          },
+          "turnL.6": {
+            "front": -0.008,
+            "left": 0.0,
+            "turn": 0.69,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "turnR.6": {
+            "front": -0.018,
+            "left": -0.01,
+            "turn": -0.7,
+            "falls_per_min": 0.31,
+            "up": 1.0
+          },
+          "turnL1.2": {
+            "front": -0.005,
+            "left": 0.011,
+            "turn": 1.35,
+            "falls_per_min": 0.94,
+            "up": 0.983
+          },
+          "front.3+turnL.6": {
+            "front": 0.264,
+            "left": 0.003,
+            "turn": 0.84,
+            "falls_per_min": 1.25,
+            "up": 0.986
+          }
+        }
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-28_03-27-55_W7_front/model_13500.pt",
+        "score": 0.927,
+        "dirs": {
+          "stand": {
+            "front": -0.002,
+            "left": 0.0,
+            "turn": -0.02,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "front.15": {
+            "front": 0.151,
+            "left": 0.017,
+            "turn": 0.08,
+            "falls_per_min": 0.62,
+            "up": 0.994
+          },
+          "front.3": {
+            "front": 0.27,
+            "left": 0.03,
+            "turn": 0.16,
+            "falls_per_min": 2.19,
+            "up": 0.98
+          },
+          "front.5": {
+            "front": 0.303,
+            "left": 0.023,
+            "turn": 0.15,
+            "falls_per_min": 3.44,
+            "up": 0.94
+          },
+          "back.15": {
+            "front": -0.179,
+            "left": 0.002,
+            "turn": -0.05,
+            "falls_per_min": 0.31,
+            "up": 0.994
+          },
+          "back.3": {
+            "front": -0.249,
+            "left": -0.012,
+            "turn": 0.06,
+            "falls_per_min": 1.25,
+            "up": 0.964
+          },
+          "left.1": {
+            "front": -0.028,
+            "left": 0.109,
+            "turn": 0.01,
+            "falls_per_min": 0.94,
+            "up": 0.983
+          },
+          "right.1": {
+            "front": -0.039,
+            "left": -0.111,
+            "turn": -0.14,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "turnL.6": {
+            "front": 0.0,
+            "left": -0.001,
+            "turn": 0.7,
+            "falls_per_min": 0.31,
+            "up": 0.997
+          },
+          "turnR.6": {
+            "front": -0.02,
+            "left": -0.004,
+            "turn": -0.67,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "turnL1.2": {
+            "front": -0.01,
+            "left": 0.006,
+            "turn": 1.45,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "front.3+turnL.6": {
+            "front": 0.265,
+            "left": -0.011,
+            "turn": 0.86,
+            "falls_per_min": 2.19,
+            "up": 0.98
+          }
+        }
+      }
+    ],
+    "time": "2026-12-28 04:00"
+  },
+  "W6_efficient": {
+    "best_model": "logs/best/W6_efficient.pt",
+    "source": "logs/ostrich_walk/2026-12-28_04-00-23_W6_efficient/model_31800.pt",
+    "eval": {
+      "model": "logs/ostrich_walk/2026-12-28_04-00-23_W6_efficient/model_31800.pt",
+      "up_pct": 91.1,
+      "track_err_mps": 0.373,
+      "track_quality": 0.057,
+      "falls_per_min": 5.52,
+      "max_fwd_speed_mps": 0.347,
+      "goals_per_min": 0.69,
+      "score": 0.1045
+    },
+    "tune_args": [
+      "--agent.algorithm.learning-rate",
+      "5e-4"
+    ],
+    "candidates": [
+      {
+        "model": "logs/ostrich_walk/2026-12-28_04-00-23_W6_efficient/model_31800.pt",
+        "up_pct": 91.1,
+        "track_err_mps": 0.373,
+        "track_quality": 0.057,
+        "falls_per_min": 5.52,
+        "max_fwd_speed_mps": 0.347,
+        "goals_per_min": 0.69,
+        "score": 0.1045
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-28_04-00-23_W6_efficient/model_32300.pt",
+        "up_pct": 93.1,
+        "track_err_mps": 0.373,
+        "track_quality": 0.055,
+        "falls_per_min": 5.89,
+        "max_fwd_speed_mps": 0.356,
+        "goals_per_min": 0.67,
+        "score": 0.1039
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-28_04-00-23_W6_efficient/model_32799.pt",
+        "up_pct": 91.7,
+        "track_err_mps": 0.368,
+        "track_quality": 0.058,
+        "falls_per_min": 6.08,
+        "max_fwd_speed_mps": 0.334,
+        "goals_per_min": 0.54,
+        "score": 0.0893
+      }
+    ],
+    "time": "2026-12-28 05:05"
+  },
+  "_target_W8_fast": 19000,
+  "W8_fast": {
+    "best_model": "logs/best/W8_fast.pt",
+    "source": "logs/ostrich_walk/2026-12-28_05-27-42_W8_fast/model_18999.pt",
+    "eval": {
+      "model": "logs/ostrich_walk/2026-12-28_05-27-42_W8_fast/model_18999.pt",
+      "score": 0.922,
+      "dirs": {
+        "stand": {
+          "front": 0.01,
+          "left": -0.004,
+          "turn": -0.16,
+          "falls_per_min": 0.0,
+          "up": 1.0
+        },
+        "front.15": {
+          "front": 0.269,
+          "left": -0.011,
+          "turn": 0.01,
+          "falls_per_min": 0.0,
+          "up": 1.0
+        },
+        "front.3": {
+          "front": 0.377,
+          "left": 0.008,
+          "turn": 0.14,
+          "falls_per_min": 0.62,
+          "up": 0.994
+        },
+        "front.5": {
+          "front": 0.475,
+          "left": 0.049,
+          "turn": 0.16,
+          "falls_per_min": 3.44,
+          "up": 0.965
+        },
+        "back.15": {
+          "front": -0.25,
+          "left": -0.003,
+          "turn": 0.0,
+          "falls_per_min": 0.94,
+          "up": 0.984
+        },
+        "back.3": {
+          "front": -0.31,
+          "left": -0.025,
+          "turn": -0.02,
+          "falls_per_min": 2.19,
+          "up": 0.976
+        },
+        "left.1": {
+          "front": -0.092,
+          "left": 0.177,
+          "turn": 0.28,
+          "falls_per_min": 0.62,
+          "up": 0.991
+        },
+        "right.1": {
+          "front": -0.068,
+          "left": -0.16,
+          "turn": -0.29,
+          "falls_per_min": 0.31,
+          "up": 0.992
+        },
+        "turnL.6": {
+          "front": -0.014,
+          "left": 0.022,
+          "turn": 1.32,
+          "falls_per_min": 0.31,
+          "up": 0.996
+        },
+        "turnR.6": {
+          "front": 0.004,
+          "left": -0.022,
+          "turn": -1.21,
+          "falls_per_min": 0.0,
+          "up": 1.0
+        },
+        "turnL1.2": {
+          "front": -0.005,
+          "left": 0.018,
+          "turn": 2.58,
+          "falls_per_min": 0.94,
+          "up": 0.985
+        },
+        "front.3+turnL.6": {
+          "front": 0.338,
+          "left": -0.021,
+          "turn": 1.17,
+          "falls_per_min": 2.19,
+          "up": 0.973
+        },
+        "front.7": {
+          "front": 0.511,
+          "left": 0.082,
+          "turn": 0.12,
+          "falls_per_min": 3.13,
+          "up": 0.964
+        },
+        "front1.0": {
+          "front": 0.491,
+          "left": 0.157,
+          "turn": -0.12,
+          "falls_per_min": 3.75,
+          "up": 0.965
+        }
+      }
+    },
+    "tune_args": [
+      "--agent.algorithm.learning-rate",
+      "5e-4"
+    ],
+    "candidates": [
+      {
+        "model": "logs/ostrich_walk/2026-12-28_05-27-42_W8_fast/model_18999.pt",
+        "score": 0.922,
+        "dirs": {
+          "stand": {
+            "front": 0.01,
+            "left": -0.004,
+            "turn": -0.16,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "front.15": {
+            "front": 0.269,
+            "left": -0.011,
+            "turn": 0.01,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "front.3": {
+            "front": 0.377,
+            "left": 0.008,
+            "turn": 0.14,
+            "falls_per_min": 0.62,
+            "up": 0.994
+          },
+          "front.5": {
+            "front": 0.475,
+            "left": 0.049,
+            "turn": 0.16,
+            "falls_per_min": 3.44,
+            "up": 0.965
+          },
+          "back.15": {
+            "front": -0.25,
+            "left": -0.003,
+            "turn": 0.0,
+            "falls_per_min": 0.94,
+            "up": 0.984
+          },
+          "back.3": {
+            "front": -0.31,
+            "left": -0.025,
+            "turn": -0.02,
+            "falls_per_min": 2.19,
+            "up": 0.976
+          },
+          "left.1": {
+            "front": -0.092,
+            "left": 0.177,
+            "turn": 0.28,
+            "falls_per_min": 0.62,
+            "up": 0.991
+          },
+          "right.1": {
+            "front": -0.068,
+            "left": -0.16,
+            "turn": -0.29,
+            "falls_per_min": 0.31,
+            "up": 0.992
+          },
+          "turnL.6": {
+            "front": -0.014,
+            "left": 0.022,
+            "turn": 1.32,
+            "falls_per_min": 0.31,
+            "up": 0.996
+          },
+          "turnR.6": {
+            "front": 0.004,
+            "left": -0.022,
+            "turn": -1.21,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "turnL1.2": {
+            "front": -0.005,
+            "left": 0.018,
+            "turn": 2.58,
+            "falls_per_min": 0.94,
+            "up": 0.985
+          },
+          "front.3+turnL.6": {
+            "front": 0.338,
+            "left": -0.021,
+            "turn": 1.17,
+            "falls_per_min": 2.19,
+            "up": 0.973
+          },
+          "front.7": {
+            "front": 0.511,
+            "left": 0.082,
+            "turn": 0.12,
+            "falls_per_min": 3.13,
+            "up": 0.964
+          },
+          "front1.0": {
+            "front": 0.491,
+            "left": 0.157,
+            "turn": -0.12,
+            "falls_per_min": 3.75,
+            "up": 0.965
+          }
+        }
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-28_05-27-42_W8_fast/model_18000.pt",
+        "score": 0.921,
+        "dirs": {
+          "stand": {
+            "front": 0.021,
+            "left": -0.003,
+            "turn": -0.02,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "front.15": {
+            "front": 0.25,
+            "left": -0.0,
+            "turn": 0.07,
+            "falls_per_min": 0.94,
+            "up": 0.987
+          },
+          "front.3": {
+            "front": 0.372,
+            "left": 0.035,
+            "turn": 0.09,
+            "falls_per_min": 1.88,
+            "up": 0.98
+          },
+          "front.5": {
+            "front": 0.457,
+            "left": 0.079,
+            "turn": 0.16,
+            "falls_per_min": 3.44,
+            "up": 0.965
+          },
+          "back.15": {
+            "front": -0.228,
+            "left": -0.008,
+            "turn": 0.05,
+            "falls_per_min": 1.56,
+            "up": 0.976
+          },
+          "back.3": {
+            "front": -0.3,
+            "left": -0.033,
+            "turn": 0.08,
+            "falls_per_min": 2.19,
+            "up": 0.968
+          },
+          "left.1": {
+            "front": -0.035,
+            "left": 0.124,
+            "turn": 0.29,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "right.1": {
+            "front": -0.078,
+            "left": -0.164,
+            "turn": -0.24,
+            "falls_per_min": 0.31,
+            "up": 1.0
+          },
+          "turnL.6": {
+            "front": 0.006,
+            "left": -0.012,
+            "turn": 1.27,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "turnR.6": {
+            "front": 0.006,
+            "left": -0.021,
+            "turn": -1.11,
+            "falls_per_min": 0.31,
+            "up": 0.996
+          },
+          "turnL1.2": {
+            "front": -0.012,
+            "left": -0.005,
+            "turn": 2.45,
+            "falls_per_min": 0.62,
+            "up": 0.983
+          },
+          "front.3+turnL.6": {
+            "front": 0.344,
+            "left": -0.002,
+            "turn": 1.09,
+            "falls_per_min": 1.88,
+            "up": 0.986
+          },
+          "front.7": {
+            "front": 0.525,
+            "left": 0.091,
+            "turn": 0.11,
+            "falls_per_min": 2.5,
+            "up": 0.975
+          },
+          "front1.0": {
+            "front": 0.5,
+            "left": 0.145,
+            "turn": -0.03,
+            "falls_per_min": 3.44,
+            "up": 0.964
+          }
+        }
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-28_05-27-42_W8_fast/model_18500.pt",
+        "score": 0.918,
+        "dirs": {
+          "stand": {
+            "front": 0.0,
+            "left": -0.012,
+            "turn": -0.03,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "front.15": {
+            "front": 0.266,
+            "left": -0.008,
+            "turn": 0.16,
+            "falls_per_min": 0.62,
+            "up": 0.996
+          },
+          "front.3": {
+            "front": 0.376,
+            "left": 0.017,
+            "turn": 0.22,
+            "falls_per_min": 1.88,
+            "up": 0.981
+          },
+          "front.5": {
+            "front": 0.447,
+            "left": 0.041,
+            "turn": 0.15,
+            "falls_per_min": 2.19,
+            "up": 0.981
+          },
+          "back.15": {
+            "front": -0.23,
+            "left": -0.006,
+            "turn": 0.13,
+            "falls_per_min": 1.88,
+            "up": 0.963
+          },
+          "back.3": {
+            "front": -0.321,
+            "left": -0.003,
+            "turn": -0.02,
+            "falls_per_min": 0.62,
+            "up": 0.989
+          },
+          "left.1": {
+            "front": -0.061,
+            "left": 0.161,
+            "turn": 0.32,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "right.1": {
+            "front": -0.079,
+            "left": -0.155,
+            "turn": -0.33,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "turnL.6": {
+            "front": -0.004,
+            "left": -0.006,
+            "turn": 1.42,
+            "falls_per_min": 0.62,
+            "up": 0.989
+          },
+          "turnR.6": {
+            "front": 0.004,
+            "left": -0.021,
+            "turn": -1.19,
+            "falls_per_min": 0.0,
+            "up": 1.0
+          },
+          "turnL1.2": {
+            "front": -0.015,
+            "left": 0.009,
+            "turn": 2.72,
+            "falls_per_min": 0.94,
+            "up": 0.986
+          },
+          "front.3+turnL.6": {
+            "front": 0.338,
+            "left": -0.008,
+            "turn": 1.23,
+            "falls_per_min": 1.88,
+            "up": 0.984
+          },
+          "front.7": {
+            "front": 0.497,
+            "left": 0.089,
+            "turn": 0.16,
+            "falls_per_min": 2.5,
+            "up": 0.979
+          },
+          "front1.0": {
+            "front": 0.502,
+            "left": 0.132,
+            "turn": -0.14,
+            "falls_per_min": 5.31,
+            "up": 0.954
+          }
+        }
+      }
+    ],
+    "time": "2026-12-28 06:10"
+  },
+  "_target_safe_getup": 11998,
+  "_target_safe_hard": 13997,
+  "S_init": {
+    "source": "logs/ostrich_walk/2026-12-28_00-00-00_init_from_S2/model_0.pt",
+    "from_ckpt": "logs/ostrich_safe/2026-12-28_09-52-04_safe_hard/model_13996.pt",
+    "note": "안전 일어나기 S2 → 걷기 시작점"
+  },
+  "_target_S_W1_flat_t_base": 600,
+  "_target_S_W1_flat_t_lr5e-4": 600,
+  "_target_S_W1_flat_t_ent0.01": 600,
+  "_tune_S_W1_flat": {
+    "results": {
+      "base": {
+        "model": "logs/ostrich_walk/2026-12-28_10-20-04_S_W1_flat_t_base/model_599.pt",
+        "up_pct": 99.7,
+        "track_err_mps": 0.06,
+        "track_quality": 0.717,
+        "falls_per_min": 0.12,
+        "max_fwd_speed_mps": 0.197,
+        "goals_per_min": 0.0,
+        "score": 0.7154,
+        "ckpt": "logs/ostrich_walk/2026-12-28_10-20-04_S_W1_flat_t_base/model_599.pt",
+        "args": []
+      },
+      "lr5e-4": {
+        "model": "logs/ostrich_walk/2026-12-28_10-20-34_S_W1_flat_t_lr5e-4/model_599.pt",
+        "up_pct": 99.7,
+        "track_err_mps": 0.059,
+        "track_quality": 0.729,
+        "falls_per_min": 0.21,
+        "max_fwd_speed_mps": 0.204,
+        "goals_per_min": 0.0,
+        "score": 0.7264,
+        "ckpt": "logs/ostrich_walk/2026-12-28_10-20-34_S_W1_flat_t_lr5e-4/model_599.pt",
+        "args": [
+          "--agent.algorithm.learning-rate",
+          "5e-4"
+        ]
+      },
+      "ent0.01": {
+        "model": "logs/ostrich_walk/2026-12-28_10-21-04_S_W1_flat_t_ent0.01/model_599.pt",
+        "up_pct": 99.6,
+        "track_err_mps": 0.06,
+        "track_quality": 0.718,
+        "falls_per_min": 0.12,
+        "max_fwd_speed_mps": 0.2,
+        "goals_per_min": 0.0,
+        "score": 0.7147,
+        "ckpt": "logs/ostrich_walk/2026-12-28_10-21-04_S_W1_flat_t_ent0.01/model_599.pt",
+        "args": [
+          "--agent.algorithm.entropy-coef",
+          "0.01"
+        ]
+      }
+    },
+    "winner": "lr5e-4"
+  },
+  "_target_S_W1_flat": 5999,
+  "S_W1_flat": {
+    "best_model": "logs/best/S_W1_flat.pt",
+    "source": "logs/ostrich_walk/2026-12-28_10-29-52_S_W1_flat/model_5000.pt",
+    "eval": {
+      "model": "logs/ostrich_walk/2026-12-28_10-29-52_S_W1_flat/model_5000.pt",
+      "up_pct": 99.5,
+      "track_err_mps": 0.057,
+      "track_quality": 0.734,
+      "falls_per_min": 0.12,
+      "max_fwd_speed_mps": 0.235,
+      "goals_per_min": 0.0,
+      "score": 0.7302
+    },
+    "tune_args": [
+      "--agent.algorithm.learning-rate",
+      "5e-4"
+    ],
+    "candidates": [
+      {
+        "model": "logs/ostrich_walk/2026-12-28_10-29-52_S_W1_flat/model_5000.pt",
+        "up_pct": 99.5,
+        "track_err_mps": 0.057,
+        "track_quality": 0.734,
+        "falls_per_min": 0.12,
+        "max_fwd_speed_mps": 0.235,
+        "goals_per_min": 0.0,
+        "score": 0.7302
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-28_10-29-52_S_W1_flat/model_5998.pt",
+        "up_pct": 98.9,
+        "track_err_mps": 0.058,
+        "track_quality": 0.735,
+        "falls_per_min": 0.18,
+        "max_fwd_speed_mps": 0.203,
+        "goals_per_min": 0.0,
+        "score": 0.7264
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-28_10-29-52_S_W1_flat/model_5500.pt",
+        "up_pct": 99.6,
+        "track_err_mps": 0.058,
+        "track_quality": 0.729,
+        "falls_per_min": 0.13,
+        "max_fwd_speed_mps": 0.214,
+        "goals_per_min": 0.0,
+        "score": 0.726
+      }
+    ],
+    "time": "2026-12-28 11:15"
+  },
+  "_target_S_W5_speed": 10000,
+  "S_W5_speed": {
+    "best_model": "logs/best/S_W5_speed.pt",
+    "source": "logs/ostrich_walk/2026-12-28_11-15-20_S_W5_speed/model_9000.pt",
+    "eval": {
+      "model": "logs/ostrich_walk/2026-12-28_11-15-20_S_W5_speed/model_9000.pt",
+      "up_pct": 99.1,
+      "track_err_mps": 0.067,
+      "track_quality": 0.673,
+      "falls_per_min": 0.36,
+      "max_fwd_speed_mps": 0.196,
+      "goals_per_min": 0.0,
+      "score": 0.6668
+    },
+    "tune_args": [
+      "--agent.algorithm.learning-rate",
+      "5e-4"
+    ],
+    "candidates": [
+      {
+        "model": "logs/ostrich_walk/2026-12-28_11-15-20_S_W5_speed/model_9000.pt",
+        "up_pct": 99.1,
+        "track_err_mps": 0.067,
+        "track_quality": 0.673,
+        "falls_per_min": 0.36,
+        "max_fwd_speed_mps": 0.196,
+        "goals_per_min": 0.0,
+        "score": 0.6668
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-28_11-15-20_S_W5_speed/model_9500.pt",
+        "up_pct": 99.5,
+        "track_err_mps": 0.067,
+        "track_quality": 0.67,
+        "falls_per_min": 0.2,
+        "max_fwd_speed_mps": 0.203,
+        "goals_per_min": 0.0,
+        "score": 0.6667
+      },
+      {
+        "model": "logs/ostrich_walk/2026-12-28_11-15-20_S_W5_speed/model_9999.pt",
+        "up_pct": 98.9,
+        "track_err_mps": 0.067,
+        "track_quality": 0.673,
+        "falls_per_min": 0.31,
+        "max_fwd_speed_mps": 0.216,
+        "goals_per_min": 0.0,
+        "score": 0.666
+      }
+    ],
+    "time": "2026-12-28 11:58"
+  },
+  "_target_S_W3_terrain_t_base": 9800,
+  "_target_S_W3_terrain_t_lr5e-4": 9800,
+  "_target_S_W3_terrain_t_ent0.01": 9800,
+  "_tune_S_W3_terrain": {
+    "results": {
+      "base": {
+        "model": "logs/ostrich_walk/2026-12-28_11-58-04_S_W3_terrain_t_base/model_9799.pt",
+        "up_pct": 99.0,
+        "track_err_mps": 0.062,
+        "track_quality": 0.705,
+        "falls_per_min": 0.39,
+        "max_fwd_speed_mps": 0.207,
+        "goals_per_min": 0.0,
+        "score": 0.6981,
+        "ckpt": "logs/ostrich_walk/2026-12-28_11-58-04_S_W3_terrain_t_base/model_9799.pt",
+        "args": []
+      },
+      "lr5e-4": {
+        "model": "logs/ostrich_walk/2026-12-28_11-58-34_S_W3_terrain_t_lr5e-4/model_9799.pt",
+        "up_pct": 98.8,
+        "track_err_mps": 0.064,
+        "track_quality": 0.693,
+        "falls_per_min": 0.39,
+        "max_fwd_speed_mps": 0.221,
+        "goals_per_min": 0.0,
+        "score": 0.6842,
+        "ckpt": "logs/ostrich_walk/2026-12-28_11-58-34_S_W3_terrain_t_lr5e-4/model_9799.pt",
+        "args": [
+          "--agent.algorithm.learning-rate",
+          "5e-4"
+        ]
+      },
+      "ent0.01": {
+        "model": "logs/ostrich_walk/2026-12-28_11-59-04_S_W3_terrain_t_ent0.01/model_9799.pt",
+        "up_pct": 96.6,
+        "track_err_mps": 0.193,
+        "track_quality": 0.21,
+        "falls_per_min": 1.07,
+        "max_fwd_speed_mps": 0.238,
+        "goals_per_min": 0.0,
+        "score": 0.2026,
+        "ckpt": "logs/ostrich_walk/2026-12-28_11-59-04_S_W3_terrain_t_ent0.01/model_9799.pt",
+        "args": [
+          "--agent.algorithm.entropy-coef",
+          "0.01"
+        ]
+      }
+    },
+    "winner": "base"
+  },
+  "_target_S_W3_terrain": 16999
+}

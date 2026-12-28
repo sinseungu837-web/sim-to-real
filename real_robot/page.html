@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ShiftOstrich 조종</title>
+<style>
+:root{--bg:#f4f5f2;--card:#fff;--ink:#1d2320;--dim:#66706a;--line:#d9ddd7;--ok:#1f7a4d;--bad:#c0291c;--act:#1c4f8a}
+@media(prefers-color-scheme:dark){:root{--bg:#151816;--card:#1f2421;--ink:#e9ede9;--dim:#9aa59e;--line:#363d38;--ok:#5cc491;--bad:#e8594b;--act:#6ea8ea}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Malgun Gothic",sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;margin:0}h2{font-size:16px;margin:0 0 8px}#msg{flex:1 1 260px;font-weight:600}
+main{max-width:1080px;margin:0 auto;padding:16px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}
+button,select{font:inherit;padding:9px 13px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+#stop{background:#c0291c;color:#fff;border:0;font-size:20px;font-weight:700;padding:12px 26px}#start{background:#1f7a4d;color:#fff;border:0;font-weight:700}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}.dim{color:var(--dim);font-size:14px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+input[type=range]{flex:1;min-width:120px}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;touch-action:none;user-select:none}
+.pad button{padding:14px 4px}.pad .on{background:var(--act);color:#fff}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+canvas{width:100%;height:auto;display:block}ol{padding-left:20px;margin:6px 0}li{margin:7px 0}
+</style></head><body>
+<header><button id="stop">정지 (스페이스)</button><h1 id="ttl">ShiftOstrich</h1><div id="msg" aria-live="polite">연결 중…</div></header>
+<main>
+<section><h2>실행</h2>
+ <div class="row"><label for="model">신경망</label><select id="model"></select></div>
+ <div class="row"><label for="power">힘 최대</label><input type="range" id="power" min="10" max="100" step="5"><b id="powerv"></b></div>
+ <p class="dim">스스로 일어서려면 100%가 필요해요. 공중에 들고 방향만 확인할 때는 40%로 낮추고 '스스로 일어서서 시작'을 끄세요.</p>
+ <div class="row"><label><input type="checkbox" id="arm"> 팔을 지금 자리에 고정</label></div>
+ <div class="row"><label><input type="checkbox" id="getup"> 스스로 일어서서 시작 (누워 있거나 주저앉은 상태 그대로)</label></div>
+ <div class="row"><button id="start">시작</button><span id="mode"></span></div>
+ <div class="row dim" id="stat"></div>
+ <div class="row" id="simbtn" hidden><button data-op="push">밀어 보기</button><button data-op="reset">다시 세우기</button></div>
+</section>
+<section id="walk"><h2>걷기 <span class="dim">누르고 있는 동안만 움직여요</span></h2>
+ <div class="pad"><button data-c="0,0,1">왼쪽 돌기 Q</button><button data-c="1,0,0">앞 W</button><button data-c="0,0,-1">오른쪽 돌기 E</button>
+ <button data-c="0,1,0">왼쪽 A</button><button data-c="-1,0,0">뒤 S</button><button data-c="0,-1,0">오른쪽 D</button></div>
+ <div class="row"><label for="speed">속도</label><input type="range" id="speed" min="0.1" max="1" step="0.1"><b id="speedv"></b></div>
+ <p class="dim" id="cmd"></p><p class="dim">앞 = 라이다 쪽, 뒤 = 집게 쪽</p></section>
+<section id="viewbox" hidden><h2>가상 로봇 (옆모습, 왼쪽이 앞)</h2><canvas id="cv" width="560" height="360"></canvas></section>
+<section><h2>기울기와 관절</h2><p id="imu"></p><div style="overflow-x:auto"><table><thead><tr><th>관절</th><th>지금°</th><th>목표°</th><th>부하%</th></tr></thead><tbody id="jt"></tbody></table></div>
+ <p class="dim">힘이 꺼져 있을 때 목표는 신경망이 내려는 값의 미리보기예요. 모터로 보내지 않아요.</p></section>
+<section id="calbox"><h2>보정 <span class="dim">힘이 꺼진 상태에서</span></h2>
+ <ol style="list-style:none;padding:0">
+ <li><span id="c_center"></span> ① 다리를 쭉 편 일자 자세 <button data-cal="zero">① 저장</button> <span class="dim">이미 끝났으면 누르지 마세요</span></li>
+ <li><span id="c_pitch"></span> ② 발바닥을 바닥에 두고 무릎 굽히기 <button data-cal="pitch">② 저장</button></li>
+ <li><span id="c_side"></span> ③ 두 다리를 바깥으로 벌리고 발끝도 바깥으로 (15° 이상) <button data-cal="side">③ 저장</button><br><span class="dim">③ 이 안 되면 건너뛰고: ⓐⓑⓒ 후 공중 시험(힘 40%, 스스로 일어서기 끔) → 이상 없으면</span> <button data-cal="side_ok">③ 공중 시험 OK</button></li>
+ <li><span id="c_imu"></span> ⓐ 똑바로 들고 <button data-cal="imu_up">ⓐ 저장</button> → ⓑ 라이다 쪽으로 30° 숙이고 <button data-cal="imu_front">ⓑ 저장</button></li>
+ <li><span id="c_gyro"></span> ⓒ 누른 뒤 5초 안에 왼쪽으로 90° 돌리기 <button data-cal="imu_turn">ⓒ 시작</button></li></ol></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let S=null,held=new Set(),inited=false;
+const post=o=>fetch("/api",{method:"POST",headers:{"Content-Type":"application/json","X-Robot":"1"},body:JSON.stringify(o)}).then(r=>r.json()).catch(()=>{});
+$("#stop").onclick=()=>{held.clear();post({op:"stop"})};
+$("#start").onclick=()=>{if(S&&!S.sim&&!confirm(""+(S.getup?"로봇이 1초 안에 빠르게 일어섭니다.\n주변 50cm를 비우고 손과 전선을 치웠나요?":"로봇을 똑바로 세워 잡고 있나요?")+"\n확인을 누르면 모터에 힘이 들어갑니다."))return;post({op:"start"})};
+$("#model").onchange=e=>post({op:"model",v:e.target.value});
+$("#power").oninput=e=>$("#powerv").textContent=e.target.value+"%";$("#power").onchange=e=>post({op:"power",v:+e.target.value});
+$("#speed").oninput=e=>{$("#speedv").textContent=Math.round(e.target.value*100)+"%";post({op:"speed",v:+e.target.value})};
+for(const k of["arm","getup"])$("#"+k).onchange=e=>post({op:k,v:e.target.checked});
+$$("[data-op]").forEach(b=>b.onclick=()=>post({op:b.dataset.op}));$$("[data-cal]").forEach(b=>b.onclick=()=>{
+ if(b.dataset.cal=="zero"&&S.cal.center&&!confirm("이미 저장된 일자 자세를 새로 덮어쓸까요?"))return;post({op:"cal",what:b.dataset.cal})});
+const K={KeyW:"1,0,0",KeyS:"-1,0,0",KeyA:"0,1,0",KeyD:"0,-1,0",KeyQ:"0,0,1",KeyE:"0,0,-1"};
+addEventListener("keydown",e=>{if(e.code=="Space"||e.code=="Escape"){e.preventDefault();held.clear();if(!e.repeat)post({op:"stop"});return}if(K[e.code]&&!e.ctrlKey&&e.target.tagName!="SELECT")held.add(K[e.code])},true);
+addEventListener("keyup",e=>{if(e.code=="Space")e.preventDefault();if(K[e.code])held.delete(K[e.code])},true);
+addEventListener("blur",()=>held.clear());document.addEventListener("visibilitychange",()=>held.clear());
+$$(".pad button").forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);held.add(b.dataset.c)};for(const n of["pointerup","pointercancel","lostpointercapture"])b.addEventListener(n,()=>held.delete(b.dataset.c));b.oncontextmenu=e=>e.preventDefault()});
+let was=false;setInterval(()=>{const v=[0,0,0];held.forEach(h=>h.split(",").forEach((x,i)=>v[i]+=+x));$$(".pad button").forEach(b=>b.classList.toggle("on",held.has(b.dataset.c)));
+ if(held.size||was)post({op:"cmd",v});was=held.size>0},100);
+function draw(v){const c=$("#cv"),g=c.getContext("2d"),st=getComputedStyle(document.body),X=x=>280-x*900,Y=y=>330-y*900;g.clearRect(0,0,560,360);g.lineCap="round";
+ g.strokeStyle=st.getPropertyValue("--dim");g.lineWidth=2;g.beginPath();g.moveTo(0,Y(0));g.lineTo(560,Y(0));g.stroke();
+ const L=(p,col,w,cl)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();p.forEach((a,i)=>i?g.lineTo(X(a[0]),Y(a[1])):g.moveTo(X(a[0]),Y(a[1])));if(cl)g.closePath();g.stroke()};
+ L(v.L,"#d08a2e",7);L(v.body,st.color,4,true);L(v.R,"#3b7dd8",7);g.fillStyle=st.color;g.font="15px system-ui";g.fillText("위치 "+v.pos.map(a=>a.toFixed(2)).join(", ")+" m",12,22)}
+const MODE={off:"힘 꺼짐",ramp:"일자 자세로 이동 중",policy:"신경망 조종 중"};
+async function tick(){try{S=await(await fetch("/state")).json();const s=S;
+ if(!inited){inited=true;$("#ttl").textContent=s.sim?"ShiftOstrich 가상 로봇":"ShiftOstrich 실물";$("#model").innerHTML=Object.entries(s.models).sort((a,b)=>a[1].order-b[1].order).map(([k,m])=>`<option value="${k}">${m.title}</option>`).join("");
+  $("#power").value=s.power;$("#powerv").textContent=s.power+"%";$("#speed").value=s.speed;$("#speedv").textContent=Math.round(s.speed*100)+"%";$("#simbtn").hidden=!s.sim;$("#viewbox").hidden=!s.sim;$("#calbox").hidden=s.sim}
+ $("#msg").textContent=s.msg;$("#mode").textContent=MODE[s.mode]+(s.mode=="policy"?": "+s.models[s.active].title:"");$("#mode").className=s.mode=="off"?"":"bad";if(document.activeElement!=$("#model"))$("#model").value=s.model;$("#arm").checked=s.arm;$("#getup").checked=s.getup;
+ for(const id of["model","arm","getup","start"])$("#"+id).disabled=s.mode!="off";
+ $("#stat").textContent=`제어 ${s.hz}회/초 · 늦음 ${s.late}번`+(s.volt?` · 전압 ${s.volt}V · 최고 ${s.temp}°C`:"");
+ $("#walk").style.opacity=s.walk?1:.45;$("#cmd").textContent=s.walk?`명령: 앞 ${s.cmd[0]} m/s, 왼쪽 ${s.cmd[1]} m/s, 돌기 ${s.cmd[2]} rad/s`:"지금 고른 신경망은 서기만 할 수 있어요";
+ $("#imu").textContent=`앞으로 숙임 ${s.pitch}° · 옆 기울기 ${s.roll}° · 전체 ${s.tilt}°`;
+ $("#jt").innerHTML=s.names.map((n,i)=>`<tr><td>${s.ids[i]} ${n}</td><td>${s.q[i].toFixed(1)}</td><td>${s.target[i].toFixed(1)}</td><td>${s.load[i]}</td></tr>`).join("");
+ for(const k of["center","pitch","side","imu","gyro"]){const e=$("#c_"+k);e.textContent=s.cal[k]?"완료":"필요";e.className=s.cal[k]?"ok":"bad"}
+ if(s.view)draw(s.view)}catch(e){$("#msg").textContent="프로그램과 연결이 끊겼어요. 검은 창이 켜져 있는지 확인하세요"}setTimeout(tick,100)}tick();
+</script></body></html>

@@ -1,0 +1,62 @@
+{
+  "R_hip_yaw": {
+    "min_deg": -58.4,
+    "max_deg": 59.1,
+    "why_min": "최대 시도각",
+    "why_max": "최대 시도각"
+  },
+  "R_hip_roll": {
+    "min_deg": -32.6,
+    "max_deg": 25.4,
+    "why_min": "막힘(부품에 닿음)",
+    "why_max": "막힘(부품에 닿음)"
+  },
+  "R_hip_pitch": {
+    "min_deg": -88.6,
+    "max_deg": 56.8,
+    "why_min": "막힘(부품에 닿음)",
+    "why_max": "막힘(부품에 닿음)"
+  },
+  "R_knee_pitch": {
+    "min_deg": -38.8,
+    "max_deg": 86.5,
+    "why_min": "막힘(부품에 닿음)",
+    "why_max": "막힘(부품에 닿음)"
+  },
+  "R_ankle_pitch": {
+    "min_deg": -60.1,
+    "max_deg": 95.5,
+    "why_min": "막힘(부품에 닿음)",
+    "why_max": "막힘(부품에 닿음)"
+  },
+  "L_hip_yaw": {
+    "min_deg": -59.2,
+    "max_deg": 58.7,
+    "why_min": "최대 시도각",
+    "why_max": "최대 시도각"
+  },
+  "L_hip_roll": {
+    "min_deg": -32.4,
+    "max_deg": 23.4,
+    "why_min": "막힘(부품에 닿음)",
+    "why_max": "막힘(부품에 닿음)"
+  },
+  "L_hip_pitch": {
+    "min_deg": -87.0,
+    "max_deg": 53.0,
+    "why_min": "막힘(부품에 닿음)",
+    "why_max": "막힘(부품에 닿음)"
+  },
+  "L_knee_pitch": {
+    "min_deg": -34.2,
+    "max_deg": 88.6,
+    "why_min": "막힘(부품에 닿음)",
+    "why_max": "막힘(부품에 닿음)"
+  },
+  "L_ankle_pitch": {
+    "min_deg": -64.8,
+    "max_deg": 94.9,
+    "why_min": "막힘(부품에 닿음)",
+    "why_max": "막힘(부품에 닿음)"
+  }
+}

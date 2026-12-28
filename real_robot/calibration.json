@@ -1,0 +1,38 @@
+{
+  "R_hip_pitch": {
+    "center": 2062,
+    "direction": 1
+  },
+  "L_hip_pitch": {
+    "center": 2096,
+    "direction": 1
+  },
+  "R_knee_pitch": {
+    "center": 2019,
+    "direction": 1
+  },
+  "L_knee_pitch": {
+    "center": 1983,
+    "direction": 1
+  },
+  "R_ankle_pitch": {
+    "center": 2041,
+    "direction": 1
+  },
+  "L_ankle_pitch": {
+    "center": 2022,
+    "direction": 1
+  },
+  "R_hip_roll": {
+    "center": 2040
+  },
+  "L_hip_roll": {
+    "center": 2052
+  },
+  "R_hip_yaw": {
+    "center": 1961
+  },
+  "L_hip_yaw": {
+    "center": 2038
+  }
+}

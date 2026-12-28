@@ -1,0 +1,77 @@
+{
+  "results": {
+    "64-elu": {
+      "model": "logs/ostrich_v4_sweep/2026-12-22_23-08-11_sweep_64-elu/model_1499.pt",
+      "stand_within_8s_pct": 16.2,
+      "stand_time_median_s": 0.1,
+      "standing_at_end_pct": 1.2,
+      "start_tilt_over_60deg_pct": 66.4,
+      "score": 0.001944
+    },
+    "64-gelu": {
+      "model": "logs/ostrich_v4_sweep/2026-12-22_23-08-11_sweep_64-gelu/model_1499.pt",
+      "stand_within_8s_pct": 15.4,
+      "stand_time_median_s": 0.12,
+      "standing_at_end_pct": 1.0,
+      "start_tilt_over_60deg_pct": 65.2,
+      "score": 0.00154
+    },
+    "64-swish": {
+      "model": "logs/ostrich_v4_sweep/2026-12-22_23-08-11_sweep_64-swish/model_1499.pt",
+      "stand_within_8s_pct": 16.6,
+      "stand_time_median_s": 0.12,
+      "standing_at_end_pct": 1.6,
+      "start_tilt_over_60deg_pct": 64.8,
+      "score": 0.002656
+    },
+    "128-elu": {
+      "model": "logs/ostrich_v4_sweep/2026-12-22_23-56-58_sweep_128-elu/model_1499.pt",
+      "stand_within_8s_pct": 100.0,
+      "stand_time_median_s": 1.04,
+      "standing_at_end_pct": 98.8,
+      "start_tilt_over_60deg_pct": 65.4,
+      "score": 0.988
+    },
+    "128-gelu": {
+      "model": "logs/ostrich_v4_sweep/2026-12-22_23-56-58_sweep_128-gelu/model_1499.pt",
+      "stand_within_8s_pct": 16.0,
+      "stand_time_median_s": 0.08,
+      "standing_at_end_pct": 1.6,
+      "start_tilt_over_60deg_pct": 62.5,
+      "score": 0.00256
+    },
+    "128-swish": {
+      "model": "logs/ostrich_v4_sweep/2026-12-22_23-56-58_sweep_128-swish/model_1499.pt",
+      "stand_within_8s_pct": 12.1,
+      "stand_time_median_s": 0.1,
+      "standing_at_end_pct": 1.6,
+      "start_tilt_over_60deg_pct": 66.0,
+      "score": 0.001936
+    },
+    "256-elu": {
+      "model": "logs/ostrich_v4_sweep/2026-12-23_01-01-10_sweep_256-elu/model_1499.pt",
+      "stand_within_8s_pct": 100.0,
+      "stand_time_median_s": 1.06,
+      "standing_at_end_pct": 95.5,
+      "start_tilt_over_60deg_pct": 63.5,
+      "score": 0.955
+    },
+    "256-gelu": {
+      "model": "logs/ostrich_v4_sweep/2026-12-23_01-01-10_sweep_256-gelu/model_1499.pt",
+      "stand_within_8s_pct": 16.6,
+      "stand_time_median_s": 0.1,
+      "standing_at_end_pct": 3.5,
+      "start_tilt_over_60deg_pct": 64.8,
+      "score": 0.005810000000000001
+    },
+    "256-swish": {
+      "model": "logs/ostrich_v4_sweep/2026-12-23_01-01-10_sweep_256-swish/model_1499.pt",
+      "stand_within_8s_pct": 17.8,
+      "stand_time_median_s": 0.08,
+      "standing_at_end_pct": 3.3,
+      "start_tilt_over_60deg_pct": 63.9,
+      "score": 0.005874000000000001
+    }
+  },
+  "best": "128-elu"
+}

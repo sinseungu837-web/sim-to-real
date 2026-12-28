@@ -1,0 +1,276 @@
+{
+ "init": "ostrich_walk/2026-12-27_00-00-00_init_from_W1_std/model_0.pt",
+ "stages": [
+  {
+   "name": "W1_flat_v2",
+   "ready": true,
+   "task": "Ostrich-Walk-Flat",
+   "envs": 4096,
+   "iters": 6000,
+   "tune_iters": 600,
+   "tune_envs": 1024,
+   "tune": [
+    {
+     "id": "base",
+     "args": []
+    },
+    {
+     "id": "lr5e-4",
+     "args": [
+      "--agent.algorithm.learning-rate",
+      "5e-4"
+     ]
+    },
+    {
+     "id": "ent0.01",
+     "args": [
+      "--agent.algorithm.entropy-coef",
+      "0.01"
+     ]
+    }
+   ],
+   "note": "평지 걷기: 앞 -0.15~0.3, 옆 ±0.1 m/s, 회전 ±0.6 rad/s | v2: 탐색 폭 0.04→0.35 재설정, 속도 따라가기 4→6, 한 발 들기 1→2, 자세 1.5→1.0"
+  },
+  {
+   "name": "W5_speed",
+   "ready": true,
+   "task": "Ostrich-Walk-Speed",
+   "envs": 4096,
+   "iters": 5000,
+   "note": "아주 느린 걸음~최고 속도 (앞 -0.3~0.6, 옆 ±0.2 m/s, 회전 ±1.2 rad/s) + 에너지 절약. 사람이 속도 수동 조절 대비"
+  },
+  {
+   "name": "W3_terrain",
+   "ready": true,
+   "task": "Ostrich-Walk-Terrain",
+   "envs": 4096,
+   "iters": 8000,
+   "tune_iters": 800,
+   "tune_envs": 1024,
+   "tune": [
+    {
+     "id": "base",
+     "args": []
+    },
+    {
+     "id": "lr5e-4",
+     "args": [
+      "--agent.algorithm.learning-rate",
+      "5e-4"
+     ]
+    },
+    {
+     "id": "ent0.01",
+     "args": [
+      "--agent.algorithm.entropy-coef",
+      "0.01"
+     ]
+    }
+   ],
+   "note": "눈 없이 계단 오르내리기(최대 6cm), 턱, 경사(최대 약 19°), 울퉁불퉁. 잘하면 더 어려운 줄로"
+  },
+  {
+   "name": "W2_bump",
+   "ready": true,
+   "task": "Ostrich-Nav-Bump",
+   "envs": 4096,
+   "iters": 6000,
+   "note": "목표 지점 가기 + 부딪히면 느끼고 돌아가기, 낮은 턱은 넘기, 넘어지면 일어나서 다시"
+  },
+  {
+   "name": "W4_all",
+   "ready": true,
+   "task": "Ostrich-Nav-All",
+   "envs": 4096,
+   "iters": 8000,
+   "tune_iters": 800,
+   "tune_envs": 1024,
+   "tune": [
+    {
+     "id": "base",
+     "args": []
+    },
+    {
+     "id": "lr5e-4",
+     "args": [
+      "--agent.algorithm.learning-rate",
+      "5e-4"
+     ]
+    },
+    {
+     "id": "ent0.01",
+     "args": [
+      "--agent.algorithm.entropy-coef",
+      "0.01"
+     ]
+    }
+   ],
+   "note": "종합: 계단·경사·울퉁불퉁·장애물 섞인 곳에서 목표 가기, 속도 0.03~0.6 m/s"
+  },
+  {
+   "name": "W7_front",
+   "ready": true,
+   "task": "Ostrich-Walk-Front",
+   "envs": 4096,
+   "iters": 4000,
+   "from": "W5_speed",
+   "eval": "dirs",
+   "note": "실물용 평지 걷기: 앞=라이다 쪽. 명령 골고루 + 명령 방향으로 움직인 만큼 보상"
+  },
+  {
+   "name": "W6_efficient",
+   "ready": true,
+   "task": "Ostrich-Nav-Efficient",
+   "envs": 4096,
+   "iters": 3000,
+   "note": "정한 속도는 지키면서 에너지를 가장 적게 (속도는 사람이 고름 = 에너지·속도 절충)",
+   "from": "W4_all"
+  },
+  {
+   "name": "W8_fast",
+   "ready": true,
+   "task": "Ostrich-Walk-Fast",
+   "envs": 4096,
+   "iters": 5000,
+   "from": "W7_front",
+   "eval": "dirs",
+   "note": "최고 속도 걷기·달리기 (앞=라이다 쪽, 최대 1.0 m/s 명령). W7 에서 시작, 빨리 갈수록 보상↑, 에너지 벌점↓"
+  },
+  {
+   "name": "S_W1_flat",
+   "ready": true,
+   "task": "Ostrich-Safe-Walk-Flat",
+   "envs": 4096,
+   "iters": 6000,
+   "tune_iters": 600,
+   "tune_envs": 1024,
+   "tune": [
+    {
+     "id": "base",
+     "args": []
+    },
+    {
+     "id": "lr5e-4",
+     "args": [
+      "--agent.algorithm.learning-rate",
+      "5e-4"
+     ]
+    },
+    {
+     "id": "ent0.01",
+     "args": [
+      "--agent.algorithm.entropy-coef",
+      "0.01"
+     ]
+    }
+   ],
+   "note": "[안전: 실측 관절범위·몸통충돌·속도40%·집게 무게중심] 평지 걷기: 앞 -0.15~0.3, 옆 ±0.1 m/s, 회전 ±0.6 rad/s | v2: 탐색 폭 0.04→0.35 재설정, 속도 따라가기 4→6, 한 발 들기 1→2, 자세 1.5→1.0",
+   "from": "S_init"
+  },
+  {
+   "name": "S_W5_speed",
+   "ready": true,
+   "task": "Ostrich-Safe-Walk-Speed",
+   "envs": 4096,
+   "iters": 5000,
+   "note": "[안전: 실측 관절범위·몸통충돌·속도40%·집게 무게중심] 아주 느린 걸음~최고 속도 (앞 -0.3~0.6, 옆 ±0.2 m/s, 회전 ±1.2 rad/s) + 에너지 절약. 사람이 속도 수동 조절 대비"
+  },
+  {
+   "name": "S_W3_terrain",
+   "ready": true,
+   "task": "Ostrich-Safe-Walk-Terrain",
+   "envs": 4096,
+   "iters": 8000,
+   "tune_iters": 800,
+   "tune_envs": 1024,
+   "tune": [
+    {
+     "id": "base",
+     "args": []
+    },
+    {
+     "id": "lr5e-4",
+     "args": [
+      "--agent.algorithm.learning-rate",
+      "5e-4"
+     ]
+    },
+    {
+     "id": "ent0.01",
+     "args": [
+      "--agent.algorithm.entropy-coef",
+      "0.01"
+     ]
+    }
+   ],
+   "note": "[안전: 실측 관절범위·몸통충돌·속도40%·집게 무게중심] 눈 없이 계단 오르내리기(최대 6cm), 턱, 경사(최대 약 19°), 울퉁불퉁. 잘하면 더 어려운 줄로"
+  },
+  {
+   "name": "S_W2_bump",
+   "ready": true,
+   "task": "Ostrich-Safe-Nav-Bump",
+   "envs": 4096,
+   "iters": 6000,
+   "note": "[안전: 실측 관절범위·몸통충돌·속도40%·집게 무게중심] 목표 지점 가기 + 부딪히면 느끼고 돌아가기, 낮은 턱은 넘기, 넘어지면 일어나서 다시"
+  },
+  {
+   "name": "S_W4_all",
+   "ready": true,
+   "task": "Ostrich-Safe-Nav-All",
+   "envs": 4096,
+   "iters": 8000,
+   "tune_iters": 800,
+   "tune_envs": 1024,
+   "tune": [
+    {
+     "id": "base",
+     "args": []
+    },
+    {
+     "id": "lr5e-4",
+     "args": [
+      "--agent.algorithm.learning-rate",
+      "5e-4"
+     ]
+    },
+    {
+     "id": "ent0.01",
+     "args": [
+      "--agent.algorithm.entropy-coef",
+      "0.01"
+     ]
+    }
+   ],
+   "note": "[안전: 실측 관절범위·몸통충돌·속도40%·집게 무게중심] 종합: 계단·경사·울퉁불퉁·장애물 섞인 곳에서 목표 가기, 속도 0.03~0.6 m/s"
+  },
+  {
+   "name": "S_W7_front",
+   "ready": true,
+   "task": "Ostrich-Safe-Walk-Front",
+   "envs": 4096,
+   "iters": 4000,
+   "from": "S_W5_speed",
+   "eval": "dirs",
+   "note": "[안전: 실측 관절범위·몸통충돌·속도40%·집게 무게중심] 실물용 평지 걷기: 앞=라이다 쪽. 명령 골고루 + 명령 방향으로 움직인 만큼 보상"
+  },
+  {
+   "name": "S_W6_efficient",
+   "ready": true,
+   "task": "Ostrich-Safe-Nav-Efficient",
+   "envs": 4096,
+   "iters": 3000,
+   "note": "[안전: 실측 관절범위·몸통충돌·속도40%·집게 무게중심] 정한 속도는 지키면서 에너지를 가장 적게 (속도는 사람이 고름 = 에너지·속도 절충)",
+   "from": "S_W4_all"
+  },
+  {
+   "name": "S_W8_fast",
+   "ready": true,
+   "task": "Ostrich-Safe-Walk-Fast",
+   "envs": 4096,
+   "iters": 5000,
+   "from": "S_W7_front",
+   "eval": "dirs",
+   "note": "[안전: 실측 관절범위·몸통충돌·속도40%·집게 무게중심] 최고 속도 걷기·달리기 (앞=라이다 쪽, 최대 1.0 m/s 명령). W7 에서 시작, 빨리 갈수록 보상↑, 에너지 벌점↓"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "model": "logs/ostrich_getup/2026-12-22_17-47-01_getup_v1/model_3999.pt",
+    "stand_within_8s_pct": 100.0,
+    "stand_time_median_s": 0.64,
+    "standing_at_end_pct": 100.0,
+    "start_tilt_over_60deg_pct": 63.0,
+    "pose_err_deg": {
+      "R_hip_yaw": 0.5,
+      "R_hip_roll": 0.7,
+      "R_hip_pitch": 0.5,
+      "R_knee_pitch": 0.6,
+      "R_ankle_pitch": 0.6,
+      "L_hip_yaw": 0.5,
+      "L_hip_roll": 0.6,
+      "L_hip_pitch": 0.4,
+      "L_knee_pitch": 0.5,
+      "L_ankle_pitch": 0.5
+    }
+  },
+  {
+    "model": "logs/ostrich_getup/2026-12-22_18-06-28_ready_v1_seed1/model_6998.pt",
+    "stand_within_8s_pct": 99.9,
+    "stand_time_median_s": 0.6,
+    "standing_at_end_pct": 100.0,
+    "start_tilt_over_60deg_pct": 63.5,
+    "pose_err_deg": {
+      "R_hip_yaw": 0.5,
+      "R_hip_roll": 0.6,
+      "R_hip_pitch": 0.4,
+      "R_knee_pitch": 0.4,
+      "R_ankle_pitch": 0.5,
+      "L_hip_yaw": 0.4,
+      "L_hip_roll": 0.6,
+      "L_hip_pitch": 0.5,
+      "L_knee_pitch": 0.4,
+      "L_ankle_pitch": 0.6
+    }
+  },
+  {
+    "model": "logs/ostrich_getup/2026-12-22_18-07-28_ready_v1_seed2/model_6998.pt",
+    "stand_within_8s_pct": 100.0,
+    "stand_time_median_s": 0.6,
+    "standing_at_end_pct": 100.0,
+    "start_tilt_over_60deg_pct": 64.0,
+    "pose_err_deg": {
+      "R_hip_yaw": 0.4,
+      "R_hip_roll": 0.6,
+      "R_hip_pitch": 0.4,
+      "R_knee_pitch": 0.4,
+      "R_ankle_pitch": 0.5,
+      "L_hip_yaw": 0.4,
+      "L_hip_roll": 0.7,
+      "L_hip_pitch": 0.4,
+      "L_knee_pitch": 0.4,
+      "L_ankle_pitch": 0.5
+    }
+  }
+]

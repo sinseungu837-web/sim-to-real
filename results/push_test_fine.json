@@ -1,0 +1,131 @@
+{
+  "roll_sign": 1,
+  "best": {
+    "knee_deg": 0,
+    "hip_roll_deg": 3.0,
+    "hip_pitch_deg": -1.6,
+    "ankle_pitch_deg": 1.6,
+    "push_ms": {
+      "앞": 0.375,
+      "뒤": 0.425,
+      "왼": 0.8,
+      "오른": 0.8
+    },
+    "score": 0.375,
+    "stands_alone_pct": 100
+  },
+  "table": [
+    {
+      "knee_deg": 0,
+      "hip_roll_deg": 3.0,
+      "hip_pitch_deg": -1.6,
+      "ankle_pitch_deg": 1.6,
+      "push_ms": {
+        "앞": 0.375,
+        "뒤": 0.425,
+        "왼": 0.8,
+        "오른": 0.8
+      },
+      "score": 0.375,
+      "stands_alone_pct": 100
+    },
+    {
+      "knee_deg": 10,
+      "hip_roll_deg": 0.0,
+      "hip_pitch_deg": -8.9,
+      "ankle_pitch_deg": -1.1,
+      "push_ms": {
+        "앞": 0.375,
+        "뒤": 0.425,
+        "왼": 0.8,
+        "오른": 0.8
+      },
+      "score": 0.375,
+      "stands_alone_pct": 100
+    },
+    {
+      "knee_deg": 20,
+      "hip_roll_deg": 0.0,
+      "hip_pitch_deg": -16.3,
+      "ankle_pitch_deg": -3.7,
+      "push_ms": {
+        "앞": 0.375,
+        "뒤": 0.425,
+        "왼": 0.8,
+        "오른": 0.8
+      },
+      "score": 0.375,
+      "stands_alone_pct": 100
+    },
+    {
+      "knee_deg": 0,
+      "hip_roll_deg": 0.0,
+      "hip_pitch_deg": -1.6,
+      "ankle_pitch_deg": 1.6,
+      "push_ms": {
+        "앞": 0.375,
+        "뒤": 0.4,
+        "왼": 0.8,
+        "오른": 0.8
+      },
+      "score": 0.375,
+      "stands_alone_pct": 100
+    },
+    {
+      "knee_deg": 20,
+      "hip_roll_deg": 3.0,
+      "hip_pitch_deg": -16.3,
+      "ankle_pitch_deg": -3.7,
+      "push_ms": {
+        "앞": 0.375,
+        "뒤": 0.4,
+        "왼": 0.8,
+        "오른": 0.8
+      },
+      "score": 0.375,
+      "stands_alone_pct": 100
+    },
+    {
+      "knee_deg": 40,
+      "hip_roll_deg": 0.0,
+      "hip_pitch_deg": -31.2,
+      "ankle_pitch_deg": -8.8,
+      "push_ms": {
+        "앞": 0.35,
+        "뒤": 0.45,
+        "왼": 0.8,
+        "오른": 0.8
+      },
+      "score": 0.35,
+      "stands_alone_pct": 100
+    },
+    {
+      "knee_deg": 10,
+      "hip_roll_deg": 3.0,
+      "hip_pitch_deg": -8.9,
+      "ankle_pitch_deg": -1.1,
+      "push_ms": {
+        "앞": 0.35,
+        "뒤": 0.425,
+        "왼": 0.8,
+        "오른": 0.8
+      },
+      "score": 0.35,
+      "stands_alone_pct": 100
+    },
+    {
+      "knee_deg": 40,
+      "hip_roll_deg": 3.0,
+      "hip_pitch_deg": -31.2,
+      "ankle_pitch_deg": -8.8,
+      "push_ms": {
+        "앞": 0.35,
+        "뒤": 0.4,
+        "왼": 0.8,
+        "오른": 0.8
+      },
+      "score": 0.35,
+      "stands_alone_pct": 100
+    }
+  ]
+}

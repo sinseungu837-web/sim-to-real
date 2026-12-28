@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShiftOstrich 이족 로봇 강화학습</title>
+<meta name="description" content="1.6 kg 이족 로봇의 스스로 일어서기·걷기 강화학습과 실물 적용 기록">
+<style>
+  :root {
+    --bg: #ffffff; --bg2: #f6f7f9; --card: #ffffff; --line: #e4e6ea;
+    --text: #191919; --text2: #5c6370; --accent: #257de0; --accent2: #f47230;
+    --good: #0a8a23; --warn: #b26b00; --shadow: 0 1px 3px rgba(0,0,0,.06), 0 6px 24px rgba(0,0,0,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417; --bg2: #181b20; --card: #1d2026; --line: #2c3038;
+      --text: #eceef1; --text2: #a2a8b3; --accent: #4f9ef0; --accent2: #f0814a;
+      --good: #3cc35a; --warn: #e2a33a; --shadow: none;
+    }
+    .fig-light { filter: invert(.9) hue-rotate(180deg); }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; gap: 18px; align-items: center; height: 54px; overflow-x: auto; white-space: nowrap; }
+  nav b { margin-right: auto; }
+  nav a { color: var(--text2); font-size: 14px; }
+
+  header { padding: 64px 0 36px; text-align: center; }
+  .kicker { color: var(--accent); font-weight: 700; letter-spacing: .08em; font-size: 13px; text-transform: uppercase; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.2; margin: 10px 0 14px; letter-spacing: -.02em; }
+  .lead { color: var(--text2); font-size: 18px; max-width: 720px; margin: 0 auto; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 22px; }
+  .tag { font-size: 13px; padding: 4px 12px; border-radius: 999px; background: var(--bg2); border: 1px solid var(--line); color: var(--text2); }
+
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 10px 0 26px; }
+  .media { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+  .media img, .media video { display: block; width: 100%; height: auto; background: #000; }
+  .media .cap { padding: 12px 16px; font-size: 14px; color: var(--text2); }
+  .media .cap b { color: var(--text); display: block; font-size: 15px; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 30px; }
+  .stat { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 16px; text-align: center; }
+  .stat .n { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+  .stat .l { font-size: 13px; color: var(--text2); }
+
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 26px; margin: 0 0 6px; letter-spacing: -.01em; }
+  h2 small { color: var(--accent); font-size: 14px; font-weight: 700; display: block; letter-spacing: .06em; }
+  .sub { color: var(--text2); margin: 0 0 22px; }
+  h3 { font-size: 18px; margin: 26px 0 10px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; box-shadow: var(--shadow); }
+  .card h4 { margin: 0 0 6px; font-size: 16px; }
+  .card p, .card ul { margin: 0; color: var(--text2); font-size: 15px; }
+  .card ul { padding-left: 18px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; color: var(--text2); font-weight: 600; background: var(--bg2); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.hl td { background: color-mix(in srgb, var(--accent) 9%, transparent); font-weight: 700; }
+  .tablebox { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .tablebox table tr:last-child td { border-bottom: 0; }
+
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 15px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .timeline li { position: relative; padding: 0 0 22px 48px; }
+  .timeline .dot { position: absolute; left: 4px; top: 2px; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--card); border: 2px solid var(--accent); color: var(--accent); font-size: 12px; font-weight: 800;
+    display: grid; place-items: center; }
+  .timeline li.alert .dot { border-color: var(--accent2); color: var(--accent2); }
+  .timeline b { display: block; }
+  .timeline span { color: var(--text2); font-size: 15px; }
+
+  .note { border-left: 4px solid var(--accent); background: var(--bg2); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 18px 0; }
+  .note.warn { border-color: var(--accent2); }
+  figure { margin: 18px 0; }
+  figure img { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+  figcaption { font-size: 14px; color: var(--text2); margin-top: 8px; }
+
+  .placeholder { aspect-ratio: 16/9; display: grid; place-items: center; text-align: center; color: var(--text2);
+    background: repeating-linear-gradient(45deg, var(--bg2), var(--bg2) 12px, var(--bg) 12px, var(--bg) 24px); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+  .b-done { background: color-mix(in srgb, var(--good) 15%, transparent); color: var(--good); }
+  .b-run { background: color-mix(in srgb, var(--warn) 15%, transparent); color: var(--warn); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; background: var(--bg2); padding: 1px 6px; border-radius: 5px; }
+  footer { padding: 36px 0 60px; color: var(--text2); font-size: 14px; border-top: 1px solid var(--line); text-align: center; }
+
+  @media (max-width: 760px) {
+    .hero, .grid2 { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    nav a.opt { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>🦿 ShiftOstrich RL</b>
+  <a href="#robot">로봇</a>
+  <a href="#process">과정</a>
+  <a href="#sim2real">실물 문제</a>
+  <a href="#safe">안전 재학습</a>
+  <a href="#walk" class="opt">걷기</a>
+  <a href="#real" class="opt">실물 영상</a>
+  <a id="repo-link" href="#">코드 ↗</a>
+</div></nav>
+
+<div class="wrap">
+<header>
+  <div class="kicker">Reinforcement Learning · Sim-to-Real</div>
+  <h1>1.6 kg 이족 로봇이<br>스스로 일어서고 걷기까지</h1>
+  <p class="lead">시뮬레이션에서 로봇 4096대를 동시에 학습시켜, 어떤 자세로 넘어져도 일어서고 걷는 신경망을 만들었어요.
+    실물 시험에서 드러난 차이를 직접 측정해서 다시 학습했어요.</p>
+  <div class="tags">
+    <span class="tag">PPO</span><span class="tag">MuJoCo Warp · mjlab</span><span class="tag">PyTorch</span>
+    <span class="tag">Dynamixel XL430</span><span class="tag">50 Hz 실시간 제어</span><span class="tag">Domain Randomization</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="media"><img src="figures/sim_getup.gif" alt="시뮬레이션에서 넘어진 로봇이 스스로 일어서는 장면" loading="lazy">
+    <div class="cap"><b>어떤 자세로 넘어져도 스스로 일어서기</b>안전 재학습본 · 시뮬레이션 512번 중 100% 성공</div></div>
+  <div class="media"><img src="figures/sim_walk.gif" alt="시뮬레이션에서 로봇이 명령 방향으로 걷는 장면" loading="lazy">
+    <div class="cap"><b>명령 방향으로 걷기</b>예전 빠른 버전(W8) · 초록 화살표 = 명령, 파란 화살표 = 실제 속도</div></div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="n">100%</div><div class="l">스스로 일어서기 성공</div></div>
+  <div class="stat"><div class="n">99.8%</div><div class="l">20초 동안 밀어도 버팀</div></div>
+  <div class="stat"><div class="n">0.92 s</div><div class="l">일어서는 시간 (중간값)</div></div>
+  <div class="stat"><div class="n">10 / 10</div><div class="l">실측 관절 범위 반영</div></div>
+</div>
+</div>
+
+<section id="robot"><div class="wrap">
+  <h2><small>01 · ROBOT</small>로봇</h2>
+  <p class="sub">키 약 33 cm, 무게 1.63 kg. 다리 10관절을 신경망 하나가 50 Hz로 제어해요.</p>
+  <div class="grid2">
+    <div class="card"><h4>🦵 다리</h4><p>한쪽 5관절 × 2: 엉덩이 비틀기(yaw)·옆(roll)·앞뒤(pitch), 무릎, 발목. 다리 끝에 바퀴 모터가 하나씩 있어요.</p></div>
+    <div class="card"><h4>⚙️ 모터</h4><p>Dynamixel XL430 (정지 토크 약 1.4 N·m, 최고 약 6 rad/s). 팔은 XL430·XM430·XL330.</p></div>
+    <div class="card"><h4>🦾 집게 팔 (0.35 kg)</h4><p>학습에서는 팔을 고정했어요. 대신 팔 자세에 따라 바뀌는 무게중심(x −19~+10 mm, y ±23 mm, z −25~+18 mm)을 무작위로 흉내 내요.</p></div>
+    <div class="card"><h4>📡 센서</h4><p>IMU(기울기·회전 속도)와 모터 각도·부하만 써요. 카메라나 LiDAR는 쓰지 않아요.</p></div>
+  </div>
+</div></section>
+
+<section id="env"><div class="wrap">
+  <h2><small>02 · ENVIRONMENT</small>학습 및 구동 환경</h2>
+  <p class="sub">GPU 한 장에서 로봇 수천 대를 동시에 시뮬레이션해요.</p>
+  <div class="tablebox"><table>
+    <tr><th>구분</th><th>내용</th></tr>
+    <tr><td>시뮬레이터</td><td>mjlab 1.6.0 (MuJoCo Warp 4.0.1, GPU 병렬 물리)</td></tr>
+    <tr><td>강화학습</td><td>PPO (rsl_rl 5.5.2) · PyTorch 2.14 · Python 3.13</td></tr>
+    <tr><td>GPU</td><td>NVIDIA GeForce RTX 5070 (12 GB) 1장</td></tr>
+    <tr><td>병렬 환경</td><td>로봇 4096대 동시 시뮬레이션 (GPU 메모리가 부족하면 자동으로 줄임)</td></tr>
+    <tr><td>신경망</td><td>행동·가치 신경망 모두 128-128-128, ELU</td></tr>
+    <tr><td>관찰 → 행동</td><td>기울기·회전 속도·관절 각도와 속도·직전 명령·걷기 명령 → 다리 10관절 목표 각도</td></tr>
+    <tr><td>실물 구동</td><td>Windows 노트북 · Python · 신경망을 numpy로 변환해 USB로 50 Hz 제어</td></tr>
+  </table></div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <h2><small>03 · PROCESS</small>진행 과정</h2>
+  <p class="sub">앞 단계에서 학습한 신경망을 다음 단계가 이어받아요.</p>
+  <ol class="timeline">
+    <li><div class="dot">1</div><b>서기</b><span>서 있는 자세 최적화와 밀기 시험. 곧게 선 자세가 이미 가장 안정적이었어요.</span></li>
+    <li><div class="dot">2</div><b>일어서기 v1</b><span>어떤 자세로 넘어져도 일어서기. 그런데 관절이 약 20 rad/s로 움직였어요. 실물 모터로는 낼 수 없는 속도예요.</span></li>
+    <li><div class="dot">3</div><b>일어서기 v2~v4: 사실적으로</b><span>DC 모터의 토크-속도 한계, 통신 지연, 질량·마찰·관절 마찰 무작위화, 밀기, 다리끼리 충돌을 넣었어요. 그래도 100% 일어섰어요.</span></li>
+    <li><div class="dot">4</div><b>걷기 W1~W8</b><span>평지 → 속도 → 울퉁불퉁한 땅 → 턱 → 종합 → 앞방향 → 빠르게. 단계마다 학습 설정 3개를 비교해서 가장 좋은 것으로 길게 학습했어요 (자동).</span></li>
+    <li class="alert"><div class="dot">5</div><b>실물 시험</b><span>노트북 실행기를 만들고 보정한 뒤 실물에서 일어서기를 시험했어요. 여기서 시뮬레이션과의 차이를 발견했어요.</span></li>
+    <li><div class="dot">6</div><b>실물 관절 범위 측정</b><span>저속·저출력으로 관절을 하나씩 막힐 때까지 움직여서 재는 프로그램을 만들었어요.</span></li>
+    <li><div class="dot">7</div><b>안전 재학습</b><span>측정한 범위, 몸통 충돌, 집게 무게중심, 실물 최고 속도를 반영해서 다시 학습했어요.</span></li>
+  </ol>
+  <div class="note">전체 학습은 자동 진행기가 맡아요. 끊기면 마지막 저장본에서 이어서 하고, 메모리가 부족하면 로봇 대수를 줄이고, 단계가 끝나면 평가해서 최고본을 다음 단계로 넘겨요.</div>
+</div></section>
+
+<section id="sim2real"><div class="wrap">
+  <h2><small>04 · SIM-TO-REAL GAP</small>실물 시험에서 발견한 문제</h2>
+  <div class="note warn"><b>첫 신경망을 실물에서 최대 힘으로 돌리자, 하드웨어가 망가질 수 있는 동작이 나왔어요.</b></div>
+  <figure><img class="fig-light" src="figures/real_bangbang.png" alt="실물 로그: 목표 각도가 실제 관절 범위를 넘어 양 끝으로 튀는 그래프" loading="lazy">
+    <figcaption>실물 로그 (힘 100%). 파란 선은 신경망이 보낸 목표 각도, 주황 선은 실제 각도, 회색 영역은 실측 관절 범위예요.</figcaption></figure>
+  <div class="grid2">
+    <div class="card"><h4>무엇이 일어났나</h4><ul>
+      <li>목표 각도가 40 ms마다 양 끝으로 튀었어요</li>
+      <li>실제 관절 범위를 넘게 명령했어요 (엉덩이 −138°, 무릎 149°)</li>
+      <li>모터가 계속 최고 속도(약 300°/s)로 움직였어요</li>
+      <li>힘을 20%로 낮추면 누운 상태에서 혼자 일어서지 못했어요</li></ul></div>
+    <div class="card"><h4>원인</h4><ul>
+      <li>시뮬레이션의 관절 허용 범위가 실물보다 넓었어요</li>
+      <li>다리가 몸통 판을 통과해도 시뮬레이션이 막지 않았어요</li>
+      <li>"끝까지 세게" 명령해도 시뮬레이션에서는 벌점이 거의 없었어요</li></ul></div>
+  </div>
+</div></section>
+
+<section id="safe"><div class="wrap">
+  <h2><small>05 · SAFE RETRAINING</small>안전 재학습</h2>
+  <p class="sub">실물에서 잰 값을 시뮬레이션에 넣고 다시 학습했어요.</p>
+
+  <h3>실측 관절 범위 (좌우 중 좁은 쪽 − 5°)</h3>
+  <div class="tablebox"><table>
+    <tr><th>관절</th><th class="num">최소</th><th class="num">최대</th><th>비고</th></tr>
+    <tr><td>엉덩이 비틀기</td><td class="num">−25°</td><td class="num">25°</td><td>일어서기에 충분한 만큼만</td></tr>
+    <tr><td>엉덩이 옆</td><td class="num">−27.4°</td><td class="num">18.4°</td><td></td></tr>
+    <tr><td>엉덩이 앞뒤</td><td class="num">−82°</td><td class="num">48°</td><td></td></tr>
+    <tr><td>무릎</td><td class="num">−29.2°</td><td class="num">115°</td><td>엉덩이를 굽혀야 깊게 굽혀짐. 이건 충돌 계산으로 막음</td></tr>
+    <tr><td>발목</td><td class="num">−55.1°</td><td class="num">89.9°</td><td></td></tr>
+  </table></div>
+
+  <h3>추가한 조건</h3>
+  <div class="grid2">
+    <div class="card"><h4>🧱 몸통 충돌</h4><p>다리가 몸통에 부딪히면 물리적으로 막히고 벌점을 받아요. 같은 다리 안에서 발과 허벅지가 부딪혀도 마찬가지예요.</p></div>
+    <div class="card"><h4>⚖️ 집게 무게중심</h4><p>팔 자세에 따라 바뀌는 무게중심을 매번 무작위로 바꿔서 학습해요.</p></div>
+    <div class="card"><h4>⚡ 모터 속도</h4><p>일어서기는 실물 최고 속도, 걷기는 40%로 제한했어요. 일어서기 5.2 rad/s, 걷기 2.4 rad/s를 넘으면 벌점이에요.</p></div>
+    <div class="card"><h4>🪶 부드러운 명령</h4><p>명령이 급하게 바뀌는 것과 관절 끝에 가는 것에 주는 벌점을 5배로 올렸어요.</p></div>
+  </div>
+
+  <figure><img class="fig-light" src="figures/safe_getup_curve.png" alt="학습 곡선: 처음부터 학습은 실패, 기존 신경망 이어받기는 성공" loading="lazy">
+    <figcaption>"못 일어섬" 벌점의 변화 (0에 가까울수록 좋음). 처음부터 학습한 것은 5000번 학습해도 거의 일어서지 못했어요. 기존 신경망을 이어받은 것은 약 100번 만에 일어섰어요.</figcaption></figure>
+
+  <h3>일어서기 결과 <span style="font-weight:400;color:var(--text2);font-size:14px">(512번 떨어뜨림, 그중 약 64%는 60° 넘게 넘어진 상태에서 시작)</span></h3>
+  <div class="tablebox"><table>
+    <tr><th>신경망</th><th class="num">8초 안에 일어섬</th><th class="num">밀어도 끝까지 서 있음</th><th class="num">일어서는 시간</th></tr>
+    <tr><td>일어서기 v2 (사실적 모터, 안전 조건 없음)</td><td class="num">100%</td><td class="num">100%</td><td class="num">1.04 s</td></tr>
+    <tr><td>안전 조건 · 처음부터 학습</td><td class="num">11.9%</td><td class="num">5.3%</td><td class="num">–</td></tr>
+    <tr class="hl"><td>안전 조건 · 기존 신경망 이어받기</td><td class="num">100%</td><td class="num">99.8%</td><td class="num">0.92 s</td></tr>
+  </table></div>
+  <div class="note"><b>배운 점</b>: 새 조건으로 처음부터 배우는 건 어려웠어요. 이미 일어설 줄 아는 신경망에 조건을 더해 다듬는 쪽이 훨씬 잘 됐어요.</div>
+</div></section>
+
+<section id="walk"><div class="wrap">
+  <h2><small>06 · WALKING</small>걷기 결과</h2>
+  <p class="sub">점수 = 서 있는 비율 × 명령 속도를 얼마나 잘 따랐는지 (1이 가장 좋음). 안전 버전은 명령 속도 자체가 40%라서 예전 버전과 바로 비교할 수 없어요.</p>
+  <div class="tablebox"><table>
+    <tr><th>단계</th><th>내용</th><th class="num">예전 (빠름)</th><th class="num">안전 버전</th></tr>
+    <tr><td>W1</td><td>평지 걷기</td><td class="num">0.63</td><td class="num">0.73 <span class="badge b-done">완료</span></td></tr>
+    <tr><td>W5</td><td>속도 맞춰 걷기</td><td class="num">0.51</td><td class="num">0.67 <span class="badge b-done">완료</span></td></tr>
+    <tr><td>W3</td><td>울퉁불퉁한 땅 (계단 ≤ 6 cm, 앞을 보지 않고)</td><td class="num">0.25</td><td class="num"><span class="badge b-run">학습 중</span></td></tr>
+    <tr><td>W2</td><td>턱 넘어 목표점 가기</td><td class="num">0.26</td><td class="num"><span class="badge b-run">예정</span></td></tr>
+    <tr><td>W4</td><td>종합</td><td class="num">0.12</td><td class="num"><span class="badge b-run">예정</span></td></tr>
+    <tr><td>W7</td><td>앞방향 걷기와 회전</td><td class="num">0.94*</td><td class="num"><span class="badge b-run">예정</span></td></tr>
+    <tr><td>W6</td><td>에너지 효율</td><td class="num">0.10</td><td class="num"><span class="badge b-run">예정</span></td></tr>
+    <tr><td>W8</td><td>빠르게</td><td class="num">0.92*</td><td class="num"><span class="badge b-run">예정</span></td></tr>
+  </table></div>
+  <p class="sub" style="margin-top:10px;font-size:14px">* W7·W8은 앞·뒤·옆·회전 방향별 달성률의 평균이에요.</p>
+</div></section>
+
+<section id="real"><div class="wrap">
+  <h2><small>07 · REAL ROBOT</small>실물 영상</h2>
+  <p class="sub">안전 재학습본을 실물에서 낮은 힘부터 단계별로 확인할 예정이에요: 공중 시험 → 서기 → 웅크린 자세에서 일어서기 → 누운 자세에서 일어서기 → 걷기.</p>
+  <div class="hero" id="real-videos">
+    <div class="media"><div class="placeholder"><div>🎥<br>실물 영상 준비 중</div></div>
+      <div class="cap"><b>실물 일어서기</b>곧 추가 예정</div></div>
+    <div class="media"><div class="placeholder"><div>🎥<br>실물 영상 준비 중</div></div>
+      <div class="cap"><b>실물 걷기</b>곧 추가 예정</div></div>
+  </div>
+</div></section>
+
+<section id="next"><div class="wrap">
+  <h2><small>08 · NEXT</small>다음 할 일</h2>
+  <div class="grid2">
+    <div class="card"><h4>학습</h4><ul><li>안전 걷기 W3~W8 마치기</li><li>집게 팔을 쓰는 동작 학습</li></ul></div>
+    <div class="card"><h4>실물</h4><ul><li>실행기에 실측 관절 범위와 모터 속도 제한 넣기</li><li>단계별 실물 시험과 영상 기록</li></ul></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><a id="repo-link2" href="#">GitHub 저장소에서 코드·가중치·기록 보기</a></div>
+  <div style="margin-top:6px">로봇 하드웨어와 3D 모델 파일은 포함되어 있지 않아요 · AI 코딩 도구(Claude Code)와 함께 진행했어요</div>
+</div></footer>
+
+<script>
+  // username.github.io/repo → github.com/username/repo
+  (function () {
+    var h = location.hostname, p = location.pathname.split("/").filter(Boolean);
+    var url = "README.md";
+    if (h.endsWith(".github.io")) url = "https://github.com/" + h.split(".")[0] + "/" + (p[0] || "");
+    document.getElementById("repo-link").href = url;
+    document.getElementById("repo-link2").href = url;
+  })();
+</script>
+</body>
+</html>
