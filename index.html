@@ -278,6 +278,20 @@
 </div></footer>
 
 <script>
+  // 실물 영상: media/real/videos.json 에 적힌 영상을 자동으로 보여 줌 (비어 있으면 "준비 중" 그대로)
+  fetch("media/real/videos.json").then(function (r) { return r.json(); }).then(function (list) {
+    if (!list || !list.length) return;
+    var box = document.getElementById("real-videos"); box.innerHTML = "";
+    list.forEach(function (v) {
+      var d = document.createElement("div"); d.className = "media";
+      var vid = document.createElement("video"); vid.src = "media/real/" + v.file;
+      vid.controls = true; vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = "metadata";
+      var cap = document.createElement("div"); cap.className = "cap";
+      var t = document.createElement("b"); t.textContent = v.title || v.file;
+      cap.appendChild(t); cap.appendChild(document.createTextNode(v.note || ""));
+      d.appendChild(vid); d.appendChild(cap); box.appendChild(d);
+    });
+  }).catch(function () {});
   // username.github.io/repo → github.com/username/repo
   (function () {
     var h = location.hostname, p = location.pathname.split("/").filter(Boolean);

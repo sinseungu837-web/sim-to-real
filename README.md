@@ -4,6 +4,8 @@
 
 **스스로 일어서기 → 균형 잡기 → 걷기 → 실물 적용**
 
+🌐 **[웹페이지로 보기](https://sinseungu837-web.github.io/sim-to-real/)** · 📝 [업데이트 기록](CHANGELOG.md)
+
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.14-EE4C2C?logo=pytorch&logoColor=white)
 ![MuJoCo](https://img.shields.io/badge/MuJoCo_Warp-mjlab_1.6-0B6E99)
@@ -162,7 +164,9 @@ training/      자동 학습 진행기, 평가 스크립트, 단계 계획(walk_
 real_robot/    노트북 실물 실행기, 관절 범위 측정기, 가상 로봇 시험, 보정값
 weights/       v1_fast/ 예전 단계별 최고본, v2_safe/ 안전 재학습본, runner_npz/ 실물 실행용 변환본
 results/       단계별 평가 결과(json), 실물 시험 로그(csv)
-figures/       README 그림
+figures/       README·웹페이지 그림
+media/real/    실물 영상 (videos.json 에 적으면 웹페이지에 자동 표시)
+index.html     GitHub Pages 웹페이지
 ```
 
 `sim_tasks/`는 mjlab의 `src/mjlab/tasks/ostrich_stand/`에 넣어서 써요. 로봇 모델 파일(`shift_ostrich_armfixed.xml`)은 포함되어 있지 않아요.
